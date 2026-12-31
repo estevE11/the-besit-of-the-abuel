@@ -8,6 +8,7 @@ export const spanish: Record<string, string> = {
   "The camera returned an empty photo. Please try again.":
     "La cámara ha devuelto una foto vacía. Inténtalo de nuevo.",
   "Take photo": "Hacer foto",
+  Gallery: "Galería",
   "Choose from gallery": "Elegir de la galería",
   "Take a photo with your camera": "Hacer una foto con la cámara",
   "Zoom in": "Acercar",

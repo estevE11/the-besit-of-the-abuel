@@ -147,21 +147,73 @@ test("preserves log draft and photo across page switches and clears on save", as
   await expect(page.getByAltText("Your private attachment")).toHaveCount(0);
 });
 
-test("gallery button does not overlap the photo tile on mobile", async ({
+test("photo choices share one square and an attachment replaces them without moving the form", async ({
   page,
 }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/?page=log");
-  const photoBox = await page.locator(".sketch-photo-tile").boundingBox();
-  const galleryBox = await page.locator(".sketch-gallery-button").boundingBox();
-  const typeBox = await page
-    .getByRole("button", { name: "Choose Bristol types", exact: true })
-    .boundingBox();
-  expect(typeBox!.y).toBeCloseTo(photoBox!.y, 0);
-  expect(typeBox!.width).toBeCloseTo(photoBox!.width, 0);
-  expect(galleryBox!.y).toBeGreaterThanOrEqual(
-    photoBox!.y + photoBox!.height - 0.5,
-  );
+  for (const width of [320, 390, 1280]) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto("/?page=log");
+    const tile = page.locator(".sketch-photo-tile");
+    const camera = page.locator(".sketch-camera-button");
+    const gallery = page.locator(".sketch-gallery-button");
+    const type = page.getByRole("button", {
+      name: "Choose Bristol types",
+      exact: true,
+    });
+    const tileBox = (await tile.boundingBox())!;
+    const typeBox = (await type.boundingBox())!;
+    const cameraBox = (await camera.boundingBox())!;
+    const galleryBox = (await gallery.boundingBox())!;
+    const flagsY = (await page.locator(".sketch-flag-grid").boundingBox())!.y;
+    expect(tileBox.width).toBeCloseTo(tileBox.height, 0);
+    expect(tileBox.y).toBeCloseTo(typeBox.y, 0);
+    expect(tileBox.width).toBeCloseTo(typeBox.width, 0);
+    expect(cameraBox.height).toBeCloseTo(galleryBox.height, 0);
+    expect(cameraBox.height).toBeGreaterThanOrEqual(44);
+    expect(cameraBox.y + cameraBox.height).toBeCloseTo(galleryBox.y, 0);
+    expect(galleryBox.y + galleryBox.height).toBeLessThanOrEqual(
+      tileBox.y + tileBox.height,
+    );
+    for (const action of [camera, gallery]) {
+      expect(
+        await action.evaluate((el) => el.scrollHeight - el.clientHeight),
+      ).toBeLessThanOrEqual(1);
+    }
+
+    await tile
+      .getByLabel("Choose an optional picture")
+      .setInputFiles("public/icon-192.png");
+    const preview = tile.getByAltText("Your private attachment");
+    await expect(preview).toBeVisible();
+    await expect(tile.locator(".sketch-photo-action")).toHaveCount(0);
+    const previewBox = (await preview.boundingBox())!;
+    expect(previewBox.width).toBeCloseTo(previewBox.height, 0);
+    expect(tileBox.width - previewBox.width).toBeLessThanOrEqual(8);
+    expect((await tile.boundingBox())!.height).toBeCloseTo(tileBox.height, 0);
+    expect(
+      (await page.locator(".sketch-flag-grid").boundingBox())!.y,
+    ).toBeCloseTo(flagsY, 0);
+
+    await tile
+      .getByRole("button", { name: "Remove picture", exact: true })
+      .click();
+    await expect(preview).toHaveCount(0);
+    await expect(camera).toBeVisible();
+    await expect(gallery).toBeVisible();
+    expect((await tile.boundingBox())!.height).toBeCloseTo(tileBox.height, 0);
+  }
+  await page.setViewportSize({ width: 320, height: 844 });
+  await page
+    .getByRole("combobox", { name: "App language", exact: true })
+    .first()
+    .selectOption("es");
+  await expect(page.locator(".sketch-camera-button")).toHaveText("Hacer foto");
+  await expect(page.locator(".sketch-gallery-button")).toHaveText("Galería");
+  for (const action of await page.locator(".sketch-photo-action").all()) {
+    expect(
+      await action.evaluate((el) => el.scrollHeight - el.clientHeight),
+    ).toBeLessThanOrEqual(1);
+  }
 });
 
 test("a photo-only draft survives reload and removing it clears the draft", async ({

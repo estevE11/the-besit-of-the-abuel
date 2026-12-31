@@ -215,12 +215,12 @@
   box-shadow: 2px 2px 0 rgba(27, 29, 25, 0.09);
   transition: transform 0.14s ease, background-color 0.15s ease, box-shadow 0.15s ease;
 }
-.sketch-media-tile:hover:not(:disabled) {
+button.sketch-media-tile:hover:not(:disabled) {
   background-color: #fff9e8;
   transform: translateY(-1px);
   box-shadow: 3px 4px 0 rgba(27, 29, 25, 0.12);
 }
-.sketch-media-tile:active:not(:disabled) {
+button.sketch-media-tile:active:not(:disabled) {
   transform: translateY(1px);
   box-shadow: 1px 1px 0 rgba(27, 29, 25, 0.12);
 }
@@ -271,11 +271,12 @@
     cursive;
 }
 .sketch-photo-slot {
-  position: relative;
+  display: grid;
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  padding: 0;
+}
+.sketch-photo-slot.has-photo {
   display: flex;
-  flex-direction: column;
-  gap: 8px;
-  min-width: 0;
 }
 .sketch-photo-tile img {
   position: absolute;
@@ -283,14 +284,6 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-}
-.sketch-photo-tile.has-photo .sketch-tile-label {
-  position: absolute;
-  left: 8px;
-  top: 8px;
-  font-size: 24px;
-  padding: 1px 6px;
-  background: #fff;
 }
 .sketch-remove-photo {
   position: absolute;
@@ -817,11 +810,6 @@
     top: 7px;
     right: 7px;
   }
-  .sketch-photo-tile.has-photo .sketch-tile-label {
-    font-size: 21px;
-    top: 6px;
-    left: 6px;
-  }
   .sketch-flag-grid {
     gap: 16px 17px;
     margin: 18px 0;
@@ -1036,31 +1024,45 @@
   align-items: center;
   gap: 5px;
 }
-.sketch-gallery-button {
+.sketch-media-tile.sketch-photo-slot {
+  padding: 0;
+}
+.sketch-photo-action {
   position: relative;
   width: 100%;
-  min-height: 44px;
-  padding: 6px 8px;
-  border: 2.5px solid #1b1d19;
-  border-radius: 3px;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  padding: 4px 6px;
+  border: 0;
+  border-radius: 0;
   background: #fffefb;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 5px;
+  gap: 3px;
   text-align: center;
-  font:
-    500 11px/1.2 "DM Sans",
-    sans-serif;
-  box-shadow: 2px 2px 0 rgba(27, 29, 25, 0.08);
-  transition: background-color 0.15s ease, transform 0.12s ease;
+  cursor: pointer;
+  font: 400 clamp(18px, 4.5vw, 25px)/1.1 "Besit Hand", cursive;
+  transition: background-color 0.15s ease;
 }
-.sketch-gallery-button:hover:not(:disabled) {
+.sketch-photo-action svg {
+  flex-shrink: 0;
+}
+.sketch-gallery-button {
+  border-top: 3px solid #1b1d19;
+}
+.sketch-main-fields:not(:disabled) .sketch-photo-action:hover {
   background: #fff7cf;
-  transform: translateY(-1px);
 }
-.sketch-gallery-button:active:not(:disabled) {
-  transform: translateY(1px);
+.sketch-main-fields:not(:disabled) .sketch-photo-action:active {
+  background: #f0ebd8;
+}
+.sketch-log .sketch-photo-action:focus-visible,
+.sketch-gallery-button:focus-within {
+  outline: 2px dashed #555;
+  outline-offset: -6px;
 }
 
 /* The actual native file input receives the tap. No hidden-input click proxy. */
@@ -1076,8 +1078,7 @@
   margin: 0;
   border: 0;
 }
-.sketch-photo-tile:focus-within,
-.sketch-gallery-button:focus-within {
+.sketch-photo-tile:focus-within {
   outline: 3px solid #799244;
   outline-offset: 3px;
 }

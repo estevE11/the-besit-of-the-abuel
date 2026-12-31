@@ -292,9 +292,7 @@ test("offers camera capture and a separate gallery picker", async ({
       throw new DOMException("Denied", "NotAllowedError");
     };
   });
-  await page
-    .getByRole("button", { name: "Add a picture", exact: true })
-    .click();
+  await page.getByRole("button", { name: "Take photo", exact: true }).click();
   await expect(
     page.getByRole("dialog", { name: "Take photo", exact: true }),
   ).toBeVisible();
@@ -307,6 +305,10 @@ test("offers camera capture and a separate gallery picker", async ({
   expect(await camera.element().getAttribute("accept")).toBe("image/*");
   await camera.setFiles("public/icon-192.png");
   await expect(page.getByAltText("Your private attachment")).toBeVisible();
+  await expect(page.locator(".sketch-photo-action")).toHaveCount(0);
+  await page
+    .getByRole("button", { name: "Remove picture", exact: true })
+    .click();
   const galleryChooser = page.waitForEvent("filechooser");
   await page.getByLabel("Choose an optional picture", { exact: true }).click();
   const gallery = await galleryChooser;
@@ -321,7 +323,7 @@ test("offers camera capture and a separate gallery picker", async ({
     .getByRole("switch", { name: "False alarm (fake)", exact: true })
     .click();
   await expect(
-    page.getByRole("button", { name: "Add a picture", exact: true }),
+    page.getByRole("button", { name: "Take photo", exact: true }),
   ).toBeDisabled();
   await expect(
     page.getByLabel("Choose an optional picture", { exact: true }),

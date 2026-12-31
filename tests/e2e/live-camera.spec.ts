@@ -16,9 +16,7 @@ test("captures from the live camera into the form and releases the camera", asyn
   await page
     .getByLabel("Give it a name", { exact: true })
     .fill("Live camera draft");
-  await page
-    .getByRole("button", { name: "Add a picture", exact: true })
-    .click();
+  await page.getByRole("button", { name: "Take photo", exact: true }).click();
   const dialog = page.getByRole("dialog", { name: "Take photo", exact: true });
   const shutter = dialog.getByRole("button", {
     name: "Take photo",
@@ -65,9 +63,7 @@ test("closing the camera stops its stream without clearing the draft", async ({
   await page
     .getByLabel("Give it a name", { exact: true })
     .fill("Keep this draft");
-  await page
-    .getByRole("button", { name: "Add a picture", exact: true })
-    .click();
+  await page.getByRole("button", { name: "Take photo", exact: true }).click();
   const dialog = page.getByRole("dialog", { name: "Take photo", exact: true });
   await expect(
     dialog.getByRole("button", { name: "Take photo", exact: true }),

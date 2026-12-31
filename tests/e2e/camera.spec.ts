@@ -9,9 +9,7 @@ test.beforeEach(async ({ page }) => {
   });
 });
 async function openFallback(page: import("@playwright/test").Page) {
-  await page
-    .getByRole("button", { name: "Add a picture", exact: true })
-    .click();
+  await page.getByRole("button", { name: "Take photo", exact: true }).click();
   await page
     .getByRole("alert")
     .filter({ hasText: "Could not start the camera" })

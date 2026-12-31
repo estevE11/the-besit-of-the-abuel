@@ -509,6 +509,7 @@ export default function LogForm({
     hourCycle: "h23",
   }).format(new Date(displayedInstant));
   const photoSource = photoUrl || existingPhotoPreview;
+  const hasPhoto = !!(photo || existingPhoto);
   const flags = [
     {
       id: "blood",
@@ -695,67 +696,64 @@ export default function LogForm({
               </span>
             )}
           </button>
-          <div className="sketch-photo-slot">
-            <button
-              type="button"
-              className={`sketch-media-tile sketch-photo-tile ${photoSource || existingPhoto ? "has-photo" : ""}`}
-              aria-label={tr(
-                photoSource || existingPhoto
-                  ? "Change picture"
-                  : "Add a picture",
-              )}
-              onClick={() => setCameraOpen(true)}
-            >
-              {photoSource ? (
-                <img src={photoSource} alt={tr("Your private attachment")} />
-              ) : existingPhoto ? (
-                <LockKeyhole size={32} />
-              ) : null}
-              <span className="sketch-tile-label">{tr("Photo")}</span>
-              {photoBusy && (
-                <span className="sketch-photo-progress" role="status">
-                  <LoaderCircle size={24} className="spin" />
-                  {tr("Preparing photo…")}
-                </span>
-              )}
-              {!photoSource && (
-                <span className="sketch-tile-help">
-                  {existingPhoto ? (
-                    tr("Private picture attached")
-                  ) : (
-                    <>
-                      <Camera size={14} /> {tr("Take photo")}
-                    </>
-                  )}
-                </span>
-              )}
-            </button>
-            <label className="sketch-gallery-button">
-              <ImagePlus size={14} />
-              {tr("Choose from gallery")}
-              <input
-                ref={inputRef}
-                className="sketch-native-photo-input"
-                type="file"
-                accept="image/*"
-                aria-label={tr("Choose an optional picture")}
-                onChange={(event) => choosePhoto(event.target.files?.[0])}
-              />
-            </label>
-            {(photoUrl || existingPhoto) && (
-              <button
-                type="button"
-                className="sketch-remove-photo"
-                aria-label={tr("Remove picture")}
-                onClick={() => {
-                  removeDraftPhoto();
-                  setPhotoError("");
-                  setExistingPhoto(null);
-                  setExistingPhotoPreview("");
-                }}
-              >
-                <X size={17} />
-              </button>
+          <div
+            className={`sketch-media-tile sketch-photo-tile sketch-photo-slot ${hasPhoto ? "has-photo" : ""}`}
+          >
+            {hasPhoto ? (
+              <>
+                {photoSource ? (
+                  <img src={photoSource} alt={tr("Your private attachment")} />
+                ) : (
+                  <>
+                    <LockKeyhole size={32} />
+                    <span className="sketch-tile-help">
+                      {tr("Private picture attached")}
+                    </span>
+                  </>
+                )}
+                <button
+                  type="button"
+                  className="sketch-remove-photo"
+                  aria-label={tr("Remove picture")}
+                  onClick={() => {
+                    removeDraftPhoto();
+                    setPhotoError("");
+                    setExistingPhoto(null);
+                    setExistingPhotoPreview("");
+                  }}
+                >
+                  <X size={17} />
+                </button>
+              </>
+            ) : (
+              <>
+                <button
+                  type="button"
+                  className="sketch-photo-action sketch-camera-button"
+                  onClick={() => setCameraOpen(true)}
+                >
+                  <Camera size={22} aria-hidden="true" />
+                  <span>{tr("Take photo")}</span>
+                </button>
+                <label className="sketch-photo-action sketch-gallery-button">
+                  <ImagePlus size={22} aria-hidden="true" />
+                  <span>{tr("Gallery")}</span>
+                  <input
+                    ref={inputRef}
+                    className="sketch-native-photo-input"
+                    type="file"
+                    accept="image/*"
+                    aria-label={tr("Choose an optional picture")}
+                    onChange={(event) => choosePhoto(event.target.files?.[0])}
+                  />
+                </label>
+              </>
+            )}
+            {photoBusy && (
+              <span className="sketch-photo-progress" role="status">
+                <LoaderCircle size={24} className="spin" />
+                {tr("Preparing photo…")}
+              </span>
             )}
           </div>
           {photoError && (
