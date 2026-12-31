@@ -1,0 +1,200 @@
+/* Feed owns the personal overview; logging has the full content area to itself. */
+.feed-view {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+}
+.feed-view .feed-list {
+  max-width: none;
+}
+.feed-personal-summary {
+  margin: 0 0 22px;
+}
+.feed-personal-summary .compact-stat-strip {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0;
+  padding: 21px 0;
+}
+.compact-stat-strip .summary-stat {
+  display: block;
+  min-width: 0;
+  padding: 0 25px;
+  border-bottom: 0;
+}
+.compact-stat-strip .summary-stat-label {
+  font-size: 11px;
+  line-height: 1.5;
+  margin-bottom: 10px;
+  white-space: normal;
+}
+.compact-stat-strip .summary-stat-value {
+  font-size: 35px;
+  line-height: 1.2;
+}
+.compact-stat-strip .summary-stat-value small {
+  font-size: 11px;
+}
+.feed-weekly-summary {
+  margin: 0 0 27px;
+}
+.feed-weekly-summary .weekly-card {
+  padding: 23px 26px 19px;
+}
+.feed-weekly-summary .aside-heading h3 {
+  font-size: 15px;
+}
+.feed-weekly-summary .weekly-card .aside-heading .tiny-label {
+  font-size: 8px;
+}
+.feed-weekly-summary .weekly-total {
+  font-size: 35px;
+  margin-top: 21px;
+}
+.feed-weekly-summary .weekly-total > span:not(.small-stool) {
+  font-size: 11px;
+}
+.feed-weekly-summary .week-chart {
+  height: 139px;
+  gap: 18px;
+  margin: 20px 0 15px;
+}
+.feed-weekly-summary .week-track {
+  max-width: none;
+  height: 96px;
+}
+.feed-weekly-summary .week-count,
+.feed-weekly-summary .week-day {
+  font-size: 9px;
+}
+.feed-weekly-summary .weekly-caption {
+  font-size: 9px;
+  padding-top: 15px;
+}
+.main-content[data-page="log"] {
+  max-width: none;
+  padding: 22px 26px 30px;
+}
+.log-view {
+  width: 100%;
+  min-width: 0;
+}
+.log-view .sketch-log {
+  width: 100%;
+}
+@media (max-width: 760px) {
+  .main-content[data-page="log"] {
+    padding: 12px 12px calc(88px + env(safe-area-inset-bottom));
+  }
+  .feed-personal-summary {
+    margin-bottom: 18px;
+  }
+  .feed-personal-summary .compact-stat-strip {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    padding: 17px 0;
+  }
+  .compact-stat-strip .summary-stat {
+    padding: 0 10px;
+    border-bottom: 0;
+    border-right: 1px solid var(--border);
+  }
+  .compact-stat-strip .summary-stat:last-child {
+    border-right: 0;
+  }
+  .compact-stat-strip .summary-stat-label {
+    font-size: 9px;
+    line-height: 1.4;
+    min-height: 25px;
+    margin-bottom: 7px;
+  }
+  .compact-stat-strip .summary-stat-value {
+    font-size: 28px;
+    gap: 4px;
+  }
+  .compact-stat-strip .summary-stat-value small {
+    font-size: 8px;
+    margin-top: 8px;
+    margin-left: 0;
+  }
+  .compact-stat-strip .summary-stat-value svg {
+    width: 12px;
+    height: 12px;
+  }
+  .feed-weekly-summary {
+    margin-bottom: 22px;
+  }
+  .feed-weekly-summary .weekly-card {
+    padding: 21px 19px 17px;
+  }
+  .feed-weekly-summary .aside-heading h3 {
+    font-size: 14px;
+  }
+  .feed-weekly-summary .weekly-card .aside-heading .tiny-label {
+    font-size: 7px;
+  }
+  .feed-weekly-summary .weekly-total > span:not(.small-stool) {
+    font-size: 10px;
+  }
+  .feed-weekly-summary .week-chart {
+    gap: 12px;
+    height: 128px;
+    margin-top: 18px;
+  }
+  .feed-weekly-summary .week-track {
+    height: 84px;
+  }
+  .feed-weekly-summary .weekly-caption {
+    font-size: 8px;
+    line-height: 1.7;
+  }
+  .mobile-nav > button {
+    flex: 1;
+    min-width: 0;
+  }
+}
+@media (max-width: 370px) {
+  .main-content[data-page="log"] {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+  .compact-stat-strip .summary-stat {
+    padding-left: 8px;
+    padding-right: 7px;
+  }
+  .compact-stat-strip .summary-stat-label {
+    font-size: 8px;
+  }
+  .compact-stat-strip .summary-stat-value {
+    font-size: 24px;
+    gap: 3px;
+  }
+  .compact-stat-strip .summary-stat-value small {
+    font-size: 7px;
+  }
+  .feed-weekly-summary .aside-heading h3 {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 760px) {
+  .mobile-nav > button.mobile-log-button[data-page="log"] {
+    flex: 0 0 64px;
+    width: 64px;
+    height: 64px;
+    min-width: 64px;
+    min-height: 64px;
+    padding: 0;
+    border-radius: 50%;
+    background: #327449;
+    color: #fff;
+    box-shadow: 0 4px 14px #234d3033;
+    transform: translateY(-8px);
+  }
+  .mobile-nav > button.mobile-log-button[data-page="log"] > svg {
+    width: 34px;
+    height: 34px;
+    stroke-width: 2.4;
+  }
+  .mobile-nav > button.mobile-log-button[data-page="log"]:hover { background: #28613c; }
+  .mobile-nav > button.mobile-log-button[data-page="log"].active { box-shadow: 0 0 0 3px #dce8c9, 0 4px 14px #234d3033; }
+  .mobile-nav > button.mobile-log-button[data-page="log"]:focus-visible { outline: 3px solid #243e2d; outline-offset: 4px; }
+}

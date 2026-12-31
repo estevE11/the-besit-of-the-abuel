@@ -1,0 +1,1030 @@
+@font-face {
+  font-family: "Besit Hand";
+  src: url("/fonts/patrick-hand-latin.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* The logging page follows the supplied paper sketch, including its field order. */
+.reference-layout {
+  grid-template-columns: minmax(0, 560px) minmax(240px, 292px);
+  max-width: 880px;
+  margin: 0 auto;
+  gap: 25px;
+}
+.sketch-log,
+.sketch-type-picker {
+  --sketch-ink: #161616;
+  --sketch-paper: #fff;
+  color: var(--sketch-ink);
+  font-family: "Besit Hand", cursive;
+  font-weight: 400;
+  background-color: var(--sketch-paper);
+  background-image: radial-gradient(circle, #d8d8d8 1.15px, transparent 1.3px);
+  background-size: 24px 24px;
+  background-position: 8px 8px;
+}
+.sketch-log {
+  border: 3px solid var(--sketch-ink);
+  border-radius: 2px 3px 1px 2px;
+  padding: 21px 26px 15px;
+  width: 100%;
+  min-width: 0;
+}
+.sketch-log fieldset {
+  border: 0;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  transition: opacity 0.12s;
+}
+.sketch-log fieldset:disabled {
+  opacity: 0.3;
+}
+.sketch-log button {
+  color: inherit;
+}
+.sketch-log button:focus-visible,
+.sketch-type-picker button:focus-visible {
+  outline: 2px dashed #555;
+  outline-offset: 5px;
+}
+.sketch-log button:disabled {
+  cursor: not-allowed;
+}
+.sketch-date {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 100%;
+  padding: 0;
+  margin: 0 0 10px;
+  font-family: "Besit Hand", cursive;
+  font-size: clamp(24px, 5vw, 33px);
+  line-height: 1.15;
+}
+.sketch-date > span {
+  white-space: nowrap;
+}
+.sketch-date > svg {
+  opacity: 0.5;
+}
+.sketch-date small {
+  flex: 0 0 100%;
+  font:
+    9px/1.5 "DM Sans",
+    sans-serif;
+  color: #777;
+  text-align: center;
+}
+.sketch-date-editor {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px !important;
+  border: 2px solid #222 !important;
+  background: #fff;
+  padding: 13px !important;
+  margin: 15px 0 !important;
+}
+.sketch-date-editor label {
+  font:
+    11px/1.5 "DM Sans",
+    sans-serif;
+}
+.sketch-date-editor .sketch-dst {
+  grid-column: 1/-1;
+}
+.sketch-date-editor input,
+.sketch-date-editor select {
+  font:
+    13px "DM Sans",
+    sans-serif;
+  border: 1.5px solid #333;
+  border-radius: 0;
+  background: #fff;
+  width: 100%;
+  padding: 8px;
+}
+.sketch-date-editor button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  justify-self: start;
+  font:
+    11px "DM Sans",
+    sans-serif;
+  padding: 3px 0;
+}
+.sketch-stars {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 13px;
+  max-width: 420px;
+  margin: 16px auto 23px;
+}
+.sketch-stars button {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-width: 0;
+  height: clamp(42px, 11vw, 68px);
+  padding: 0;
+  background: transparent;
+}
+.sketch-stars svg {
+  width: 100%;
+  height: 100%;
+  stroke: #111;
+  stroke-width: 1.6;
+  stroke-linejoin: miter;
+  stroke-linecap: square;
+  fill: #fff;
+}
+.sketch-stars svg.sketch-star-filled {
+  fill: #171717;
+  stroke: #171717;
+}
+.sketch-name,
+.sketch-comment {
+  display: block;
+  width: 100%;
+}
+.sketch-name input,
+.sketch-comment textarea {
+  display: block;
+  width: 100%;
+  margin: 0;
+  border: 3.5px solid #111;
+  border-radius: 1px;
+  background: #fff;
+  color: #111;
+  font:
+    400 34px/1.15 "Besit Hand",
+    cursive;
+  padding: 7px 14px;
+  min-height: 57px;
+  box-shadow: none;
+}
+.sketch-name input::placeholder,
+.sketch-comment textarea::placeholder {
+  opacity: 1;
+  color: #333;
+}
+.sketch-media-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 22px;
+  margin-top: 21px;
+}
+.sketch-media-tile {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  width: 100%;
+  height: auto;
+  min-width: 0;
+  border: 4px solid #111;
+  border-radius: 1px 2px 1px 2px;
+  padding: 10px;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.sketch-media-tile:hover:not(:disabled) {
+  background-color: #fffdf5;
+}
+.sketch-tile-label {
+  font:
+    400 clamp(35px, 8vw, 52px)/1.1 "Besit Hand",
+    cursive;
+}
+.sketch-tile-help {
+  font:
+    10px/1.5 "DM Sans",
+    sans-serif;
+  color: #888;
+  position: absolute;
+  bottom: 10px;
+  left: 7px;
+  right: 7px;
+  text-align: center;
+}
+.sketch-type-tile.has-types {
+  justify-content: space-between;
+  gap: 3px;
+}
+.sketch-type-tile.has-types .sketch-tile-label {
+  font-size: 26px;
+}
+.sketch-type-art {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-content: center;
+  align-items: center;
+  min-height: 0;
+  flex: 1;
+  width: 100%;
+}
+.sketch-log .sketch-type-art .stool {
+  width: 65px;
+  height: 55px;
+}
+.sketch-log .sketch-type-art:has(> :nth-child(3)) .stool {
+  width: 30%;
+  height: clamp(16px, 5vw, 25px);
+}
+.sketch-tile-value {
+  font:
+    400 24px/1 "Besit Hand",
+    cursive;
+}
+.sketch-photo-slot {
+  position: relative;
+  min-width: 0;
+}
+.sketch-photo-tile img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.sketch-photo-tile.has-photo .sketch-tile-label {
+  position: absolute;
+  left: 8px;
+  top: 8px;
+  font-size: 24px;
+  padding: 1px 6px;
+  background: #fff;
+}
+.sketch-remove-photo {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  height: 28px;
+  width: 28px;
+  background: #fff;
+  border: 2px solid #111;
+  padding: 0;
+}
+.sketch-flag-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 19px 22px;
+  margin: 21px 0;
+}
+.sketch-flag {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 0;
+  min-height: 80px;
+  padding: 12px 22px 12px 12px;
+  border: 4px solid #111;
+  border-radius: 1px 2px 1px 2px;
+  background: #fff;
+}
+.sketch-flag > span:first-child {
+  font:
+    400 clamp(27px, 7vw, 39px)/1.03 "Besit Hand",
+    cursive;
+  text-align: center;
+  overflow-wrap: normal;
+}
+.sketch-flag-indicator {
+  display: grid;
+  place-items: center;
+  width: 17px;
+  height: 17px;
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  border: 1.5px solid #999;
+}
+.sketch-flag.is-on {
+  background: #171717;
+  color: #fff;
+}
+.sketch-flag.is-on .sketch-flag-indicator {
+  border-color: #fff;
+}
+.sketch-flag:disabled {
+  opacity: 0.3;
+}
+.sketch-fake-note {
+  font:
+    11px/1.7 "DM Sans",
+    sans-serif;
+  color: #666;
+  margin: -6px 0 16px;
+}
+.sketch-comment textarea {
+  min-height: 56px;
+  max-height: 180px;
+  resize: vertical;
+  field-sizing: content;
+}
+.sketch-location {
+  border: 4px solid #111;
+  margin-top: 22px;
+  background: #fff;
+}
+.sketch-map-button {
+  position: relative;
+  width: 100%;
+  height: clamp(94px, 26vw, 132px);
+  padding: 0;
+  overflow: hidden;
+  display: block;
+  background: #fff;
+  text-align: left;
+}
+.sketch-map-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: #222;
+}
+.sketch-location:not(.is-on) .sketch-map-art {
+  opacity: 1;
+}
+.sketch-location-caption {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  position: absolute;
+  bottom: 6px;
+  left: 7px;
+  right: 7px;
+  padding: 3px 6px;
+  background: #ffffffed;
+  font:
+    400 20px/1.2 "Besit Hand",
+    cursive;
+}
+.sketch-location-caption > span:nth-child(2) {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 1;
+}
+.sketch-location-status {
+  display: grid;
+  place-items: center;
+  font:
+    20px/1 "Besit Hand",
+    cursive;
+  min-width: 19px;
+}
+.sketch-location-editor {
+  padding: 10px;
+  border-top: 2px solid #111;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+  background: #fff;
+}
+.sketch-location-editor input {
+  border: 1.5px solid #333;
+  border-radius: 0;
+  margin: 0;
+  font:
+    14px "DM Sans",
+    sans-serif;
+  padding: 9px;
+  width: 100%;
+}
+.sketch-location-editor button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1.5px solid #222;
+  padding: 9px;
+  font:
+    11px "DM Sans",
+    sans-serif;
+  min-height: 37px;
+}
+.sketch-location-editor small {
+  font:
+    10px "DM Sans",
+    sans-serif;
+  color: #777;
+}
+.sketch-error {
+  border: 2px solid #bd4d3d;
+  color: #9c3d30;
+  background: #fff7f3;
+  font:
+    12px/1.7 "DM Sans",
+    sans-serif;
+  padding: 10px;
+  margin-top: 15px;
+}
+.sketch-submit-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 21px;
+}
+.sketch-audience {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  flex: 1;
+  color: #666;
+}
+.sketch-audience select {
+  font:
+    11px "DM Sans",
+    sans-serif;
+  border: 0;
+  border-radius: 0;
+  margin: 0;
+  width: 100%;
+  max-width: 175px;
+  min-width: 0;
+  background: #fff;
+  padding: 9px 0;
+  text-overflow: ellipsis;
+  color: #555;
+}
+.sketch-save {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 49px;
+  padding: 8px 16px;
+  border: 3px solid #111;
+  background: #171717;
+  color: #fff !important;
+  font:
+    400 25px/1.1 "Besit Hand",
+    cursive;
+  white-space: nowrap;
+}
+.sketch-save:hover:not(:disabled) {
+  background: #333;
+}
+.sketch-privacy {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  font:
+    9px/1.7 "DM Sans",
+    sans-serif;
+  color: #777;
+  text-align: center;
+  margin-top: 13px;
+}
+.sketch-log .stool,
+.sketch-type-picker .stool {
+  color: #161616;
+}
+.sketch-log .stool > g,
+.sketch-type-picker .stool > g {
+  fill: none;
+  stroke: #161616;
+  stroke-width: 1.9;
+}
+.sketch-log .stool-line,
+.sketch-type-picker .stool-line {
+  stroke: #777;
+  stroke-width: 1;
+  fill: none;
+}
+
+.sketch-type-picker {
+  width: 560px;
+  max-width: calc(100vw - 24px);
+  max-height: 92dvh;
+  padding: 23px;
+  border: 3px solid #111;
+  border-radius: 2px;
+  box-shadow: 0 20px 70px #00000030;
+  overscroll-behavior: contain;
+}
+.sketch-type-picker::backdrop {
+  background: #19191966;
+  backdrop-filter: blur(3px);
+}
+.sketch-picker-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 23px;
+}
+.sketch-picker-heading h2 {
+  font:
+    400 48px/1.1 "Besit Hand",
+    cursive;
+  margin: 0;
+  color: #111;
+}
+.sketch-picker-heading p {
+  font:
+    12px/1.5 "DM Sans",
+    sans-serif;
+  color: #777;
+  margin-top: 8px;
+}
+.sketch-picker-heading > button {
+  display: grid;
+  place-items: center;
+  height: 40px;
+  width: 40px;
+  color: #111;
+  padding: 0;
+}
+.sketch-bristol-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 42px 25px;
+  padding-bottom: 31px;
+}
+.sketch-bristol-option {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  border: 3px solid #111;
+  border-radius: 1px;
+  background: #fff;
+  min-height: 135px;
+  padding: 12px 10px;
+  gap: 7px;
+  min-width: 0;
+}
+.sketch-bristol-option:last-child {
+  grid-column: 1/-1;
+  width: calc(50% - 12.5px);
+  justify-self: center;
+}
+.sketch-bristol-option.is-selected {
+  background: #fff0a3;
+}
+.sketch-type-picker .sketch-bristol-option .stool {
+  width: 110px;
+  height: 65px;
+  max-width: 100%;
+}
+.sketch-bristol-name {
+  font:
+    400 18px/1.2 "Besit Hand",
+    cursive;
+  color: #333;
+  text-align: center;
+}
+.sketch-type-number {
+  position: absolute;
+  bottom: -34px;
+  font:
+    400 30px/1 "Besit Hand",
+    cursive;
+  left: 0;
+  right: 0;
+  text-align: center;
+}
+.sketch-type-check {
+  position: absolute;
+  right: 6px;
+  top: 6px;
+  display: grid;
+  place-items: center;
+  width: 17px;
+  height: 17px;
+  border: 1.5px solid #aaa;
+  color: #111;
+}
+.sketch-bristol-option.is-selected .sketch-type-check {
+  border-color: #111;
+  background: #111;
+  color: #fff;
+}
+.sketch-picker-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: #fff;
+  position: sticky;
+  bottom: -23px;
+  border-top: 2px solid #222;
+  margin-top: 22px;
+  padding: 15px 0 0;
+  box-shadow: 0 -12px 12px #ffffffed;
+}
+.sketch-picker-footer > span {
+  font:
+    11px/1.6 "DM Sans",
+    sans-serif;
+  color: #666;
+}
+.sketch-picker-footer > button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font:
+    400 24px/1 "Besit Hand",
+    cursive;
+  padding: 11px 16px;
+  min-height: 46px;
+  background: #171717;
+  color: #fff;
+  border: 2px solid #111;
+}
+
+@media (max-width: 1100px) {
+  .reference-layout {
+    grid-template-columns: minmax(0, 560px);
+    max-width: 560px;
+  }
+  .reference-layout > .right-column {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  .main-content:has(.reference-layout) {
+    padding: 15px 16px calc(88px + env(safe-area-inset-bottom));
+  }
+  .sketch-log {
+    padding: 16px 17px 12px;
+    border-width: 3px;
+  }
+  .sketch-date {
+    font-size: 26px;
+    gap: 5px;
+    margin-bottom: 7px;
+  }
+  .sketch-date small {
+    font-size: 8px;
+  }
+  .sketch-date > svg {
+    width: 12px;
+  }
+  .sketch-stars {
+    gap: 12px;
+    margin: 13px auto 18px;
+  }
+  .sketch-stars button {
+    min-height: 44px;
+    height: 46px;
+  }
+  .sketch-name input,
+  .sketch-comment textarea {
+    font-size: 29px;
+    padding: 5px 11px;
+    min-height: 48px;
+    border-width: 3px;
+  }
+  .sketch-media-row {
+    gap: 17px;
+    margin-top: 18px;
+  }
+  .sketch-media-tile {
+    border-width: 3.5px;
+    padding: 8px;
+  }
+  .sketch-tile-label {
+    font-size: 39px;
+  }
+  .sketch-tile-help {
+    font-size: 8px;
+    bottom: 7px;
+  }
+  .sketch-type-tile.has-types .sketch-tile-label {
+    font-size: 23px;
+  }
+  .sketch-tile-value {
+    font-size: 21px;
+  }
+  .sketch-log .sketch-type-art .stool {
+    width: 53px;
+    height: 41px;
+  }
+  .sketch-log .sketch-type-art:has(> :nth-child(3)) .stool {
+    width: 30%;
+    height: 18px;
+  }
+  .sketch-remove-photo {
+    width: 27px;
+    height: 27px;
+    top: 7px;
+    right: 7px;
+  }
+  .sketch-photo-tile.has-photo .sketch-tile-label {
+    font-size: 21px;
+    top: 6px;
+    left: 6px;
+  }
+  .sketch-flag-grid {
+    gap: 16px 17px;
+    margin: 18px 0;
+  }
+  .sketch-flag {
+    border-width: 3.5px;
+    min-height: 65px;
+    padding: 11px 23px 11px 9px;
+  }
+  .sketch-flag > span:first-child {
+    font-size: 30px;
+    line-height: 1.05;
+  }
+  .sketch-flag-indicator {
+    height: 14px;
+    width: 14px;
+    top: 6px;
+    right: 6px;
+  }
+  .sketch-flag-indicator svg {
+    width: 13px;
+    height: 13px;
+  }
+  .sketch-location {
+    margin-top: 18px;
+    border-width: 3.5px;
+  }
+  .sketch-map-button {
+    height: 99px;
+  }
+  .sketch-location-caption {
+    font-size: 19px;
+  }
+  .sketch-location-editor input,
+  .sketch-date-editor input,
+  .sketch-date-editor select {
+    font-size: 16px;
+  }
+  .sketch-location-editor button {
+    font-size: 11px;
+    min-height: 41px;
+  }
+  .sketch-submit-row {
+    margin-top: 17px;
+    gap: 9px;
+  }
+  .sketch-audience select {
+    font-size: 9px;
+    max-width: 145px;
+  }
+  .sketch-save {
+    font-size: 23px;
+    padding: 9px 12px;
+    min-height: 46px;
+    gap: 7px;
+  }
+  .sketch-privacy {
+    font-size: 8px;
+    margin-top: 11px;
+  }
+  .sketch-date-editor {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sketch-dst {
+    grid-column: auto !important;
+  }
+  .sketch-type-picker {
+    position: fixed;
+    inset: auto 0 0 0;
+    margin: 0;
+    max-width: 100%;
+    width: 100%;
+    max-height: 94dvh;
+    border-width: 3px;
+    border-bottom: 0;
+    padding: 19px 21px calc(17px + env(safe-area-inset-bottom));
+  }
+  .sketch-picker-heading {
+    margin-bottom: 21px;
+  }
+  .sketch-picker-heading h2 {
+    font-size: 43px;
+  }
+  .sketch-picker-heading p {
+    font-size: 10px;
+    margin-top: 6px;
+  }
+  .sketch-bristol-grid {
+    gap: 38px 23px;
+    padding-bottom: 27px;
+  }
+  .sketch-bristol-option {
+    min-height: 111px;
+    padding: 12px 7px;
+    gap: 4px;
+  }
+  .sketch-bristol-option:last-child {
+    width: calc(50% - 11.5px);
+  }
+  .sketch-type-picker .sketch-bristol-option .stool {
+    width: 89px;
+    height: 49px;
+  }
+  .sketch-bristol-name {
+    font-size: 16px;
+  }
+  .sketch-type-number {
+    bottom: -31px;
+    font-size: 27px;
+  }
+  .sketch-picker-footer {
+    bottom: calc(-17px - env(safe-area-inset-bottom));
+    padding: 13px 0 calc(4px + env(safe-area-inset-bottom));
+    margin-top: 20px;
+  }
+  .sketch-picker-footer > span {
+    font-size: 10px;
+  }
+  .sketch-picker-footer > button {
+    font-size: 23px;
+    padding: 11px 14px;
+  }
+  html[lang="es"] .sketch-flag > span:first-child {
+    font-size: 29px;
+  }
+  html[lang="es"] .sketch-save {
+    font-size: 22px;
+  }
+  html[lang="es"] .sketch-audience select {
+    font-size: 8px;
+  }
+}
+@media (max-width: 370px) {
+  .main-content:has(.reference-layout) {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+  .sketch-log {
+    padding: 14px 14px 11px;
+  }
+  .sketch-date {
+    font-size: 24px;
+  }
+  .sketch-stars {
+    gap: 8px;
+    margin: 12px 0 16px;
+  }
+  .sketch-stars button {
+    height: 42px;
+  }
+  .sketch-media-row,
+  .sketch-flag-grid {
+    column-gap: 14px;
+  }
+  .sketch-tile-label {
+    font-size: 35px;
+  }
+  .sketch-flag > span:first-child,
+  html[lang="es"] .sketch-flag > span:first-child {
+    font-size: 27px;
+  }
+  .sketch-flag {
+    min-height: 64px;
+    padding-right: 19px;
+  }
+  .sketch-audience select {
+    font-size: 8px;
+    max-width: 119px;
+  }
+  .sketch-save {
+    font-size: 20px;
+    padding: 9px;
+  }
+  html[lang="es"] .sketch-save {
+    font-size: 20px;
+  }
+  .sketch-privacy {
+    font-size: 7px;
+  }
+  .sketch-type-picker {
+    padding-left: 17px;
+    padding-right: 17px;
+  }
+  .sketch-bristol-grid {
+    column-gap: 18px;
+  }
+  .sketch-bristol-option:last-child {
+    width: calc(50% - 9px);
+  }
+  .sketch-bristol-name {
+    font-size: 15px;
+  }
+  .sketch-picker-footer > span {
+    font-size: 8px;
+  }
+  .sketch-picker-footer > button {
+    font-size: 21px;
+    padding: 11px 12px;
+  }
+}
+
+.sketch-photo-tile .sketch-tile-help {
+  bottom: 62px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+}
+.sketch-gallery-button {
+  position: absolute;
+  bottom: 9px;
+  left: 9px;
+  right: 9px;
+  min-height: 44px;
+  padding: 6px;
+  border: 1.5px solid #222;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font:
+    11px/1.2 "DM Sans",
+    sans-serif;
+}
+.sketch-gallery-button:hover:not(:disabled) {
+  background: #fff7cf;
+}
+
+.sketch-photo-tile:not(.has-photo) {
+  padding-bottom: 70px;
+}
+
+.sketch-photo-tile:not(.has-photo) .sketch-tile-label {
+  transform: translateY(-8px);
+}
+
+/* The actual native file input receives the tap. No hidden-input click proxy. */
+.sketch-native-photo-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 1;
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+.sketch-photo-tile:focus-within,
+.sketch-gallery-button:focus-within {
+  outline: 3px solid #799244;
+  outline-offset: 3px;
+}
+.sketch-gallery-button,
+.sketch-remove-photo {
+  z-index: 2;
+}
+.sketch-log fieldset:disabled .sketch-photo-slot {
+  opacity: 0.5;
+}
+
+.sketch-photo-progress {
+  position: absolute;
+  inset: 3px;
+  z-index: 3;
+  background: #fffffff2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px;
+  text-align: center;
+  font:
+    14px/1.3 "DM Sans",
+    sans-serif;
+  pointer-events: none;
+}
+.sketch-photo-error {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid #b94d42;
+  background: #fff3ef;
+  color: #8c3026;
+  font:
+    14px/1.4 "DM Sans",
+    sans-serif;
+}
