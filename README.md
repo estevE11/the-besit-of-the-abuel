@@ -54,6 +54,12 @@ The migration creates profiles, directed mutual friendships, private invite code
 
 ## Deploy to Vercel
 
+Repository: [estevE11/the-besit-of-the-abuel](https://github.com/estevE11/the-besit-of-the-abuel) (private).
+
+The existing Vercel project is connected to this repository. **Pushes to `main` trigger production deployments** at [daily-dump-lac.vercel.app](https://daily-dump-lac.vercel.app). Supabase and VAPID credentials stay in Vercel environment variables and the ignored local `.env.local`; never commit them to GitHub.
+
+For manual deployment or setting up another environment:
+
 ```sh
 vercel link
 # Set the variables from .env.example for the desired deployment environments.
