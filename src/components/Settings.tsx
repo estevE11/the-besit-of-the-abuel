@@ -5,7 +5,7 @@ import {
   formatNumber,
   getLanguage,
 } from "../lib/language";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   Bell,
   Download,
@@ -24,6 +24,7 @@ import { api, supabase } from "../lib/supabase";
 import { enablePush } from "../lib/notifications";
 import { clearQueue } from "../lib/offline";
 import { browserZone, zoneSchema } from "../lib/model";
+import { syncProfileForm, type ProfileFormState } from "../lib/syncHelpers";
 import type { AppData } from "../lib/useData";
 import LanguageSelect from "./LanguageSelect";
 import { entryPushCopy } from "../lib/push-copy";
@@ -46,20 +47,63 @@ export default function Settings({
   install: () => void;
   installEvent: InstallEvent | null;
 }) {
-  const [name, setName] = useState(data.profile.display_name);
-  const [zone, setZone] = useState(data.profile.timezone);
+  const [form, setForm] = useState<ProfileFormState>(() => ({
+    profileId: data.profile.id,
+    name: data.profile.display_name,
+    zone: data.profile.timezone,
+    nameDirty: false,
+    zoneDirty: false,
+  }));
+  const [devicePush, setDevicePush] = useState<boolean | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [saved, setSaved] = useState(false);
   const [deleteConfirm, setDeleteConfirm] = useState(false);
   const [deleteWord, setDeleteWord] = useState("");
+
+  useEffect(() => {
+    setForm((current) => syncProfileForm(current, data.profile));
+  }, [data.profile.id, data.profile.display_name, data.profile.timezone]);
+
+  useEffect(() => {
+    if (
+      data.demo ||
+      !("serviceWorker" in navigator) ||
+      !("PushManager" in window)
+    ) {
+      setDevicePush(false);
+      return;
+    }
+    let active = true;
+    navigator.serviceWorker
+      .getRegistration()
+      .then((registration) => registration?.pushManager.getSubscription())
+      .then((subscription) => {
+        if (active) setDevicePush(Boolean(subscription));
+      })
+      .catch(() => {
+        if (active) setDevicePush(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [data.demo, data.profile.id]);
+
   async function save(e: React.FormEvent) {
     e.preventDefault();
     setError("");
     setBusy(true);
     try {
-      const tz = zoneSchema.parse(zone);
-      await data.updateProfile({ display_name: name.trim(), timezone: tz });
+      const tz = zoneSchema.parse(form.zone);
+      const trimmedName = form.name.trim();
+      await data.updateProfile({ display_name: trimmedName, timezone: tz });
+      setForm({
+        profileId: data.profile.id,
+        name: trimmedName,
+        zone: tz,
+        nameDirty: false,
+        zoneDirty: false,
+      });
       setSaved(true);
       notify(tr("Your preferences are saved."));
       setTimeout(() => setSaved(false), 2500);
@@ -79,16 +123,37 @@ export default function Settings({
     try {
       if (value) {
         await enablePush(data);
+        setDevicePush(true);
         notify(tr("You’re in the loop. Notifications enabled."));
       } else {
-        await data.updateProfile({ push_enabled: false });
-        const registration = await navigator.serviceWorker.getRegistration();
+        const registration =
+          "serviceWorker" in navigator
+            ? await navigator.serviceWorker.getRegistration()
+            : undefined;
         const subscription = await registration?.pushManager.getSubscription();
         if (subscription) {
-          await api("push", { endpoint: subscription.endpoint }, "DELETE");
+          const result = await api<{ ok: boolean; remaining?: number }>(
+            "push",
+            { endpoint: subscription.endpoint },
+            "DELETE",
+          );
           await subscription.unsubscribe();
+          setDevicePush(false);
+          if ((result.remaining ?? 0) === 0) {
+            await data.updateProfile({ push_enabled: false });
+            notify(tr("Notifications turned off."));
+          } else {
+            notify(
+              tr(
+                "Notifications turned off on this device. Other devices remain enabled.",
+              ),
+            );
+          }
+        } else {
+          await data.updateProfile({ push_enabled: false });
+          setDevicePush(false);
+          notify(tr("Notifications turned off."));
         }
-        notify(tr("Notifications turned off."));
       }
     } catch (e) {
       setError((e as Error).message);
@@ -133,7 +198,7 @@ export default function Settings({
   }
   const zones = Array.from(
     new Set([
-      zone,
+      form.zone,
       browserZone(),
       "Europe/Madrid",
       "America/Chicago",
@@ -165,7 +230,7 @@ export default function Settings({
         <form className="content-card profile-settings" onSubmit={save}>
           <div className="settings-card-heading">
             <Avatar
-              name={name || tr("You")}
+              name={form.name || tr("You")}
               color={data.profile.avatar_color}
               size="large"
             />
@@ -181,8 +246,14 @@ export default function Settings({
           <label>
             {tr("What should we call you?")}
             <input
-              value={name}
-              onChange={(e) => setName(e.target.value)}
+              value={form.name}
+              onChange={(e) =>
+                setForm((current) => ({
+                  ...current,
+                  name: e.target.value,
+                  nameDirty: true,
+                }))
+              }
               required
               minLength={1}
               maxLength={40}
@@ -190,7 +261,16 @@ export default function Settings({
           </label>
           <label>
             {tr("Your stats timezone")}
-            <select value={zone} onChange={(e) => setZone(e.target.value)}>
+            <select
+              value={form.zone}
+              onChange={(e) =>
+                setForm((current) => ({
+                  ...current,
+                  zone: e.target.value,
+                  zoneDirty: true,
+                }))
+              }
+            >
               {zones.map((z) => (
                 <option key={z}>{z}</option>
               ))}
@@ -278,11 +358,23 @@ export default function Settings({
                 "On iPhone: Share → Add to Home Screen, then open the installed app and turn this on. Each device needs permission.",
               )}
             </small>
-            {data.profile.push_enabled && (
-              <button className="text-button" onClick={() => togglePush(true)}>
-                <RefreshCw size={13} />
-                {tr("Enable on this device too")}
-              </button>
+            {data.profile.push_enabled && devicePush === true && (
+              <small>{tr("Active on this device.")}</small>
+            )}
+            {data.profile.push_enabled && devicePush === false && (
+              <>
+                <small>
+                  {tr("Off on this device. Other devices remain enabled.")}
+                </small>
+                <button
+                  className="text-button"
+                  onClick={() => togglePush(true)}
+                  disabled={busy}
+                >
+                  <RefreshCw size={13} />
+                  {tr("Enable on this device too")}
+                </button>
+              </>
             )}
           </section>
           <section className="content-card install-settings">

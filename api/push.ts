@@ -31,9 +31,15 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       .delete()
       .eq("user_id", auth.user.id)
       .eq("endpoint", endpoint);
-    return res
-      .status(error ? 500 : 200)
-      .json(error ? { error: "Could not disable this device." } : { ok: true });
+    if (error)
+      return res.status(500).json({ error: "Could not disable this device." });
+    const { count, error: countError } = await db
+      .from("push_subscriptions")
+      .select("endpoint", { count: "exact", head: true })
+      .eq("user_id", auth.user.id);
+    if (countError)
+      return res.status(500).json({ error: "Could not disable this device." });
+    return res.status(200).json({ ok: true, remaining: count ?? 0 });
   }
   if (!process.env.VAPID_PRIVATE_KEY)
     return res
