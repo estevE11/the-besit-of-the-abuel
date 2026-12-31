@@ -102,12 +102,25 @@ export function useData(notify: (message: string) => void) {
           .order("id")
           .range(from, from + 999);
         if (error) throw error;
-        const mapped = data?.length
-          ? await supabase.rpc("get_entry_locations", {
-              entry_ids: data.map((row) => row.id),
-            })
-          : { data: [], error: null };
+        const ids = (data || []).map((row) => row.id);
+        const [mapped, photos] = await Promise.all([
+          ids.length
+            ? supabase.rpc("get_entry_locations", { entry_ids: ids })
+            : { data: [], error: null },
+          ids.length
+            ? supabase.rpc("get_entry_photos", { entry_ids: ids })
+            : { data: [], error: null },
+        ]);
         if (mapped.error) throw mapped.error;
+        if (photos.error) throw photos.error;
+        const photoPaths = new Map<string, string>(
+          (photos.data || []).map(
+            (photo: { entry_id: string; photo_path: string }) => [
+              photo.entry_id,
+              photo.photo_path,
+            ],
+          ),
+        );
         const coordinates = new Map(
           (mapped.data || []).map(
             (point: {
@@ -127,11 +140,10 @@ export function useData(notify: (message: string) => void) {
             location: null,
             latitude: null,
             longitude: null,
-            photo_path: null,
             ...detail,
+            photo_path: photoPaths.get(row.id) ?? detail?.photo_path ?? null,
             ...(coordinates.get(row.id) as
-              | { latitude: number; longitude: number }
-              | undefined),
+              { latitude: number; longitude: number } | undefined),
           } as Entry);
         }
         if (!data || data.length < 1000) break;

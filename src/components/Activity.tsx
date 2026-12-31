@@ -299,6 +299,12 @@ export function Feed({
                   {entry.terrible_smell && (
                     <span className="smell-badge">{tr("Very fragrant")}</span>
                   )}
+                  {entry.photo_path && (
+                    <span className="pill">
+                      <ImageIcon size={13} />
+                      {tr("Photo")}
+                    </span>
+                  )}
                   {entry.blood && (
                     <span className="blood-badge">{tr("Blood noted")}</span>
                   )}
@@ -514,18 +520,13 @@ export function EntryDetails({
             <LockKeyhole size={12} />
           </p>
         )}
-        {own &&
-          entry.photo_path &&
+        {entry.photo_path &&
           (photo ? (
-            <img
-              className="detail-photo"
-              src={photo}
-              alt={tr("Your private entry attachment")}
-            />
+            <img className="detail-photo" src={photo} alt={tr("Entry photo")} />
           ) : (
             <button className="secondary-button" onClick={showPhoto}>
               <ImageIcon size={16} />
-              {tr("Reveal private photo")}
+              {tr("View photo")}
             </button>
           ))}
         {error && (

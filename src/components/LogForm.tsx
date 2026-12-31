@@ -918,7 +918,7 @@ export default function LogForm({
       <p className="sketch-privacy">
         <LockKeyhole size={10} />
         {tr(
-          "Location is captured when you log. Circle entries share new map pins with friends. Photos stay private.",
+          "Circle entries share photos and new map pins with friends. Private entries are only visible to you.",
         )}
       </p>
       {cameraOpen && (

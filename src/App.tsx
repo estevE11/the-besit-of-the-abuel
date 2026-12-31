@@ -80,7 +80,15 @@ export default function App() {
     if (new URLSearchParams(location.search).has("entry")) return "feed";
     const p = new URLSearchParams(location.search).get("page") as Page;
     return p &&
-      ["log", "feed", "stats", "recaps", "wrapped", "circle", "settings"].includes(p)
+      [
+        "log",
+        "feed",
+        "stats",
+        "recaps",
+        "wrapped",
+        "circle",
+        "settings",
+      ].includes(p)
       ? p
       : "feed";
   });
@@ -737,7 +745,7 @@ export default function App() {
             <h3>{tr("Good company, questionable updates.")}</h3>
             <p>
               {tr(
-                "Accept this invite to share logs, stats and new map pins with your friend. Photos stay private.",
+                "Accept this invite to share logs, photos, stats and new map pins with your friend.",
               )}
             </p>
             <button

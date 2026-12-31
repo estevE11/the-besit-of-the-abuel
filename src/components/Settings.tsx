@@ -366,7 +366,9 @@ export default function Settings({
           <div>
             <h3>{tr("Your business is your business.")}</h3>
             <p>
-              {tr("No public profiles. Private pictures. You’re in control.")}
+              {tr(
+                "Photos on circle logs are shared with friends. Private logs are only yours.",
+              )}
             </p>
           </div>
         </div>
@@ -375,7 +377,7 @@ export default function Settings({
             <strong>{tr("Take your history with you")}</strong>
             <p>
               {tr(
-                "Download your profile and all your entries as JSON. Private photos remain in storage.",
+                "Download your profile and all your entries as JSON. Photos remain in storage.",
               )}
             </p>
           </div>
@@ -412,7 +414,7 @@ export default function Settings({
             <strong>{tr("Privacy, in plain language")}</strong>
             <p>
               {tr(
-                "Shared entries and new map pins are visible to accepted friends. Photos and older locations stay private. Your selected timezone determines daily stats. Drafts queued offline stay on this device until synced or signed out.",
+                "Shared entries, photos and new map pins are visible to accepted friends. Private entries and older locations stay private. Your selected timezone determines daily stats. Drafts queued offline stay on this device until synced or signed out.",
               )}
             </p>
           </div>

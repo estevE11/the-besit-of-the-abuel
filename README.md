@@ -12,7 +12,7 @@ The app is available in **English and Spanish**. Use the EN/ES selector in the t
 - False alarms disable all detail inputs and save only the timestamp, timezone, visibility, and fake status.
 - UTC instants plus an IANA timezone and original local date. Explicit handling of skipped/repeated daylight-saving times.
 - Invite links, friend feed, high fives, per-friend notification controls, and private entries.
-- Owner-only photos. New GPS pins on circle entries are shared only with accepted friends; private entries and older locations stay private. Exact coordinates are served separately from photo paths.
+- Photos on circle entries are shared with accepted friends. New GPS pins on circle entries are shared only with accepted friends; private entries and older locations stay private. Photo paths and map coordinates use separate access-controlled RPCs; private place names remain owner-only.
 - Automatic GPS on the logging form and submit; a real current-location map, plus zoom-dependent count clusters in Stats. Repeat visits within 40 metres stay grouped.
 - Live updates, personal/friend statistics, and annual Wrapped with a downloadable PNG.
 - Installable PWA. Offline logs (including photo blobs) queue in IndexedDB and sync while the signed-in app is open online. Signing out clears unsynced logs.

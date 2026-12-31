@@ -253,7 +253,7 @@ export default function Circle({
           </strong>
           <p>
             {tr(
-              "Friends see your shared logs, stats and new map pins. Photos stay private. You can mute any friend, or turn off all notifications in",
+              "Friends see your shared logs, photos, stats and new map pins. You can mute any friend, or turn off all notifications in",
             )}{" "}
             <button
               className="inline-link"

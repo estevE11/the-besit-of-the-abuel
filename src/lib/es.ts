@@ -794,4 +794,12 @@ export const spanish: Record<string, string> = {
     "No se pudo recuperar la foto del borrador. Adjúntala de nuevo.",
   "This picture could not be saved in your draft. Keep this page open until you log it.":
     "No se pudo guardar la foto en el borrador. Mantén esta página abierta hasta registrar la entrada.",
+  "View photo": "Ver foto",
+  "Entry photo": "Foto del registro",
+  "Friends see your shared logs, photos, stats and new map pins. You can mute any friend, or turn off all notifications in": "Tus amigos ven tus registros compartidos, fotos, estadísticas y nuevos puntos del mapa. Puedes silenciar a cualquier amigo o desactivar todos los avisos en",
+  "Accept this invite to share logs, photos, stats and new map pins with your friend.": "Acepta esta invitación para compartir registros, fotos, estadísticas y nuevos puntos del mapa con tu amigo.",
+  "Photos on circle logs are shared with friends. Private logs are only yours.": "Las fotos de los registros del círculo se comparten con tus amigos. Los registros privados son solo tuyos.",
+  "Shared entries, photos and new map pins are visible to accepted friends. Private entries and older locations stay private. Your selected timezone determines daily stats. Drafts queued offline stay on this device until synced or signed out.": "Los registros compartidos, las fotos y los nuevos puntos del mapa son visibles para los amigos aceptados. Los registros privados y las ubicaciones antiguas siguen siendo privados. La zona horaria elegida determina las estadísticas diarias. Los borradores sin conexión permanecen en este dispositivo hasta sincronizarlos o cerrar sesión.",
+  "Circle entries share photos and new map pins with friends. Private entries are only visible to you.": "Los registros del círculo comparten fotos y nuevos puntos del mapa con tus amigos. Los registros privados solo los ves tú.",
+  "Download your profile and all your entries as JSON. Photos remain in storage.": "Descarga tu perfil y todos tus registros en JSON. Las fotos permanecen en el almacenamiento.",
 };
