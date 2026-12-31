@@ -21,6 +21,13 @@ import { currentLocation } from "../lib/geolocation";
 import { Stool } from "./Art";
 import { supabase } from "../lib/supabase";
 import {
+  loadDraft,
+  saveDraft,
+  clearDraft,
+  isDraftPristine,
+  type LogDraft,
+} from "../lib/draft";
+import {
   TYPES,
   browserZone,
   localInput,
@@ -60,45 +67,84 @@ type Props = {
   entry?: Entry;
   onDone?: () => void;
   defaultZone?: string;
+  draftKeyId?: string;
+  draftPhoto?: Blob;
+  onDraftPhotoChange?: (blob?: Blob) => void;
 };
-export default function LogForm({ save, entry, onDone, defaultZone }: Props) {
-  const initialZone = entry?.timezone || defaultZone || browserZone();
+export default function LogForm({
+  save,
+  entry,
+  onDone,
+  defaultZone,
+  draftKeyId,
+  draftPhoto,
+  onDraftPhotoChange,
+}: Props) {
+  const restoredRef = useRef<LogDraft | null | undefined>(undefined);
+  if (restoredRef.current === undefined) {
+    restoredRef.current = !entry && draftKeyId ? loadDraft(draftKeyId) : null;
+  }
+  const draft = restoredRef.current;
+  const initialZone =
+    entry?.timezone || draft?.zone || defaultZone || browserZone();
   const [zone, setZone] = useState(initialZone);
   const [date, setDate] = useState(
-    localInput(entry?.occurred_at || new Date().toISOString(), initialZone),
+    draft?.date ||
+      localInput(entry?.occurred_at || new Date().toISOString(), initialZone),
   );
-  const [dateEdited, setDateEdited] = useState(!!entry);
+  const [dateEdited, setDateEdited] = useState(
+    entry ? true : draft?.dateEdited || false,
+  );
   const [editDate, setEditDate] = useState(false);
   const [ambiguity, setAmbiguity] = useState<"reject" | "earlier" | "later">(
-    "reject",
+    draft?.ambiguity || "reject",
   );
-  const [types, setTypes] = useState<number[]>(entry?.types || []);
-  const [rating, setRating] = useState(entry?.rating || 0);
+  const [types, setTypes] = useState<number[]>(
+    entry?.types || draft?.types || [],
+  );
+  const [rating, setRating] = useState(entry?.rating ?? draft?.rating ?? 0);
   const [hover, setHover] = useState(0);
-  const [title, setTitle] = useState(entry?.title || "");
-  const [comment, setComment] = useState(entry?.comment || "");
-  const [blood, setBlood] = useState(entry?.blood || false);
-  const [perfect, setPerfect] = useState(entry?.perfect || false);
-  const [fake, setFake] = useState(entry?.fake || false);
-  const [smell, setSmell] = useState(entry?.terrible_smell || false);
+  const [title, setTitle] = useState(entry?.title ?? draft?.title ?? "");
+  const [comment, setComment] = useState(entry?.comment ?? draft?.comment ?? "");
+  const [blood, setBlood] = useState(entry?.blood ?? draft?.blood ?? false);
+  const [perfect, setPerfect] = useState(
+    entry?.perfect ?? draft?.perfect ?? false,
+  );
+  const [tryhard, setTryhard] = useState(
+    entry?.tryhard ?? draft?.tryhard ?? false,
+  );
+  const [fake, setFake] = useState(entry?.fake ?? draft?.fake ?? false);
+  const [smell, setSmell] = useState(
+    entry?.terrible_smell ?? draft?.smell ?? false,
+  );
   const [locationEnabled, setLocationEnabled] = useState(
-    entry ? !!entry.location || entry.latitude != null : true,
+    entry
+      ? !!entry.location || entry.latitude != null
+      : (draft?.locationEnabled ?? true),
   );
   const [locationNote, setLocationNote] = useState("");
-  const [location, setLocation] = useState(entry?.location || "");
+  const [location, setLocation] = useState(
+    entry?.location ?? draft?.location ?? "",
+  );
   const [coords, setCoords] = useState<{
     latitude: number;
     longitude: number;
   } | null>(
-    entry?.latitude != null && entry.longitude != null
-      ? { latitude: entry.latitude, longitude: entry.longitude }
-      : null,
+    entry
+      ? entry.latitude != null && entry.longitude != null
+        ? { latitude: entry.latitude, longitude: entry.longitude }
+        : null
+      : (draft?.coords ?? null),
   );
+  const coordsRef = useRef(coords);
+  coordsRef.current = coords;
   const [finding, setFinding] = useState(false);
   const [visibility, setVisibility] = useState<"circle" | "private">(
-    entry?.visibility || "circle",
+    entry?.visibility || draft?.visibility || "circle",
   );
-  const [photo, setPhoto] = useState<Blob>();
+  const [photo, setPhoto] = useState<Blob | undefined>(
+    entry ? undefined : draftPhoto,
+  );
   const [photoBusy, setPhotoBusy] = useState(false);
   const [photoError, setPhotoError] = useState("");
   const [photoUrl, setPhotoUrl] = useState("");
@@ -114,15 +160,74 @@ export default function LogForm({ save, entry, onDone, defaultZone }: Props) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [cameraOpen, setCameraOpen] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
-  const idRef = useRef(entry?.id || crypto.randomUUID());
+  const idRef = useRef(entry?.id || draft?.id || crypto.randomUUID());
+  const skipNextPersistRef = useRef(false);
   const timerRef = useRef<ReturnType<typeof setTimeout>>(undefined);
-  useEffect(
-    () => () => {
-      if (photoUrl) URL.revokeObjectURL(photoUrl);
-    },
-    [photoUrl],
-  );
+  useEffect(() => {
+    if (!photo) {
+      setPhotoUrl("");
+      return;
+    }
+    const url = URL.createObjectURL(photo);
+    setPhotoUrl(url);
+    return () => {
+      URL.revokeObjectURL(url);
+    };
+  }, [photo]);
   useEffect(() => () => clearTimeout(timerRef.current), []);
+  useEffect(() => {
+    if (entry || !draftKeyId) return;
+    if (skipNextPersistRef.current) {
+      skipNextPersistRef.current = false;
+      return;
+    }
+    const snapshot: LogDraft = {
+      id: idRef.current,
+      date,
+      dateEdited,
+      zone,
+      ambiguity,
+      types,
+      rating,
+      title,
+      comment,
+      blood,
+      perfect,
+      tryhard,
+      fake,
+      smell,
+      locationEnabled,
+      location,
+      coords,
+      visibility,
+    };
+    if (isDraftPristine(snapshot) && !photo) {
+      clearDraft(draftKeyId);
+      return;
+    }
+    saveDraft(draftKeyId, snapshot);
+  }, [
+    entry,
+    draftKeyId,
+    date,
+    dateEdited,
+    zone,
+    ambiguity,
+    types,
+    rating,
+    title,
+    comment,
+    blood,
+    perfect,
+    tryhard,
+    fake,
+    smell,
+    locationEnabled,
+    location,
+    coords,
+    visibility,
+    photo,
+  ]);
   useEffect(() => {
     const dialog = pickerRef.current;
     if (!dialog) return;
@@ -149,25 +254,33 @@ export default function LogForm({ save, entry, onDone, defaultZone }: Props) {
       setError((error as Error).message);
     }
   }
+  function updatePhoto(next?: Blob) {
+    setPhoto(next);
+    if (!entry) onDraftPhotoChange?.(next);
+  }
   function reset() {
+    skipNextPersistRef.current = true;
+    if (!entry && draftKeyId) clearDraft(draftKeyId);
     setTypes([]);
     setRating(0);
     setTitle("");
     setComment("");
     setBlood(false);
     setPerfect(false);
+    setTryhard(false);
     setFake(false);
     setSmell(false);
     setLocationEnabled(true);
     setLocation("");
     setCoords(null);
-    setPhoto(undefined);
+    updatePhoto(undefined);
     setPhotoError("");
-    setPhotoUrl("");
     setExistingPhoto(null);
     setExistingPhotoPreview("");
     setDateEdited(false);
     setEditDate(false);
+    setAmbiguity("reject");
+    setVisibility("circle");
     setDate(localInput(new Date().toISOString(), zone));
     idRef.current = crypto.randomUUID();
   }
@@ -191,6 +304,7 @@ export default function LogForm({ save, entry, onDone, defaultZone }: Props) {
         rating,
         blood,
         perfect,
+        tryhard,
         fake,
         terrible_smell: smell,
         visibility,
@@ -259,8 +373,7 @@ export default function LogForm({ save, entry, onDone, defaultZone }: Props) {
     setPhotoBusy(true);
     try {
       const blob = await preparePhoto(file);
-      setPhoto(blob);
-      setPhotoUrl(URL.createObjectURL(blob));
+      updatePhoto(blob);
     } catch (error) {
       setPhotoError(
         (error as Error).message || tr("Could not prepare this picture."),
@@ -285,12 +398,12 @@ export default function LogForm({ save, entry, onDone, defaultZone }: Props) {
     }
   }
   useEffect(() => {
-    if (entry) return;
+    if (entry || coordsRef.current || !locationEnabled) return;
     let active = true;
     setFinding(true);
     currentLocation()
       .then((position) => {
-        if (active) setCoords(position);
+        if (active && !coordsRef.current) setCoords(position);
       })
       .catch(() => {
         if (active)
@@ -389,6 +502,13 @@ export default function LogForm({ save, entry, onDone, defaultZone }: Props) {
       accessible: tr("Terrible smell"),
       value: smell,
       set: setSmell,
+    },
+    {
+      id: "tryhard",
+      label: tr("Tryhard"),
+      accessible: tr("Tryhard"),
+      value: tryhard,
+      set: setTryhard,
     },
   ];
   return (
@@ -593,9 +713,8 @@ export default function LogForm({ save, entry, onDone, defaultZone }: Props) {
                 className="sketch-remove-photo"
                 aria-label={tr("Remove picture")}
                 onClick={() => {
-                  setPhoto(undefined);
+                  updatePhoto(undefined);
                   setPhotoError("");
-                  setPhotoUrl("");
                   setExistingPhoto(null);
                   setExistingPhotoPreview("");
                 }}

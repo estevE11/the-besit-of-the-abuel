@@ -17,6 +17,7 @@ import {
   clearQueue,
   type PendingEntry,
 } from "./offline";
+import { clearDraft } from "./draft";
 
 export function useData(notify: (message: string) => void) {
   const [session, setSession] = useState<Session | null>(null);
@@ -382,6 +383,7 @@ export function useData(notify: (message: string) => void) {
     );
   }
   async function signOut() {
+    clearDraft(session?.user.id || profile.id);
     if (session) {
       await clearQueue(session.user.id);
       try {

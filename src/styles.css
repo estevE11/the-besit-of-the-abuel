@@ -1,17 +1,19 @@
 @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&family=Manrope:wght@400;500;600;650;700;750;800&display=swap");
 :root {
   font-family: "DM Sans", sans-serif;
-  color: #2d3e33;
-  background: #f8f9f5;
+  color: #26362c;
+  background: #f6f7f1;
   font-synthesis: none;
   font-size: 14px;
-  --green: #36523e;
-  --ink: #293b31;
-  --muted: #858b81;
-  --border: #e7e9e1;
-  --sage: #dfe7ca;
-  --paper: #fff;
+  --green: #31523c;
+  --ink: #24352c;
+  --muted: #7b8378;
+  --border: #e3e6dc;
+  --sage: #dce6c4;
+  --paper: #fffef9;
   --yellow: #f6e5a5;
+  --shadow-sm: 0 2px 8px rgba(34, 49, 39, 0.045);
+  --shadow-md: 0 8px 24px rgba(34, 49, 39, 0.075);
 }
 * {
   box-sizing: border-box;
@@ -156,12 +158,13 @@ svg {
   width: 232px;
   position: fixed;
   inset: 0 auto 0 0;
-  background: #fdfdf9;
+  background: #fcfcf6;
   border-right: 1px solid var(--border);
   padding: 36px 22px 0;
   display: flex;
   flex-direction: column;
   z-index: 40;
+  box-shadow: 2px 0 18px rgba(34, 49, 39, 0.025);
 }
 .brand {
   display: inline-flex;
@@ -217,21 +220,24 @@ svg {
   gap: 12px;
   text-align: left;
   padding: 13px 13px;
-  border-radius: 8px;
-  color: #7a8275;
+  border-radius: 9px;
+  color: #70796c;
   font-size: 12px;
   font-weight: 550;
+  transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
 }
 .main-nav > button svg {
   stroke-width: 1.6;
 }
 .main-nav > button:hover {
-  background: #f1f3ea;
+  background: #eff2e7;
+  color: #364d3b;
 }
 .main-nav > button.active {
-  background: #e8eddb;
-  color: #3b543d;
+  background: #e5ecda;
+  color: #2f4b36;
   font-weight: 650;
+  box-shadow: inset 0 0 0 1px #d7e1c4;
 }
 .main-nav > button.active[data-page="log"] > svg {
   background: #3f5b43;
@@ -390,7 +396,8 @@ svg {
   align-items: center;
   justify-content: space-between;
   padding: 0 38px;
-  background: #fdfdfa;
+  background: rgba(252, 252, 246, 0.92);
+  backdrop-filter: blur(8px);
 }
 .breadcrumb {
   display: flex;
@@ -541,12 +548,13 @@ svg {
 .stat-strip {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  background: #fff;
+  background: var(--paper);
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: 12px;
   overflow: hidden;
   margin-bottom: 26px;
   padding: 21px 0;
+  box-shadow: var(--shadow-sm);
 }
 .summary-stat {
   padding: 0 19px;
@@ -659,18 +667,20 @@ svg {
   align-items: center;
   justify-content: center;
   gap: 5px;
-  padding: 5px 8px;
-  border-radius: 5px;
-  background: #f5f5ee;
-  color: #8a947d;
-  font-size: 8px;
+  padding: 5px 9px;
+  border-radius: 999px;
+  border: 1px solid #e6e9dd;
+  background: #f4f5ed;
+  color: #6f7c61;
+  font-size: 9px;
   white-space: nowrap;
-  font-weight: 500;
+  font-weight: 550;
 }
 .soft-green {
-  background: #f1f5e9;
-  color: #879a72;
-  font-size: 7px;
+  background: #edf4e2;
+  border-color: #d6e3c2;
+  color: #4f6b3d;
+  font-size: 8px;
 }
 .soft-green .status-dot {
   width: 4px;
@@ -1209,25 +1219,31 @@ svg {
   margin-left: 1px;
 }
 .primary-button {
-  background: #3c573f;
+  background: linear-gradient(155deg, #3c6044, #2f4b36);
   color: #fffef5;
   padding: 12px 18px;
   font-size: 11px;
-  font-weight: 500;
-  border-radius: 7px;
+  font-weight: 600;
+  border-radius: 8px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 12px;
+  box-shadow: 0 3px 10px rgba(36, 59, 43, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.12);
   transition:
     background 0.2s,
+    box-shadow 0.2s,
     transform 0.15s;
   white-space: nowrap;
   min-height: 41px;
 }
 .primary-button:hover {
-  background: #2b4330;
+  background: linear-gradient(155deg, #315238, #243c2a);
+  box-shadow: 0 5px 14px rgba(36, 59, 43, 0.24);
   transform: translateY(-1px);
+}
+.primary-button:active:not(:disabled) {
+  transform: translateY(0);
 }
 .primary-button.saved {
   background: #6e8955;
@@ -1265,10 +1281,11 @@ svg {
   gap: 20px;
 }
 .aside-card {
-  background: white;
+  background: var(--paper);
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: 12px;
   padding: 21px 20px 0;
+  box-shadow: var(--shadow-sm);
 }
 .aside-heading {
   display: flex;
@@ -1562,15 +1579,19 @@ svg {
   justify-content: center;
   gap: 8px;
   padding: 10px 13px;
-  border: 1px solid #dfe5d4;
-  border-radius: 7px;
+  border: 1px solid #d9e0cd;
+  border-radius: 8px;
   font-size: 10px;
-  background: #fff;
-  color: #7d8f6c;
+  font-weight: 550;
+  background: var(--paper);
+  color: #556b49;
   white-space: nowrap;
+  box-shadow: 0 1px 2px rgba(34, 49, 39, 0.04);
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
 }
 .secondary-button:hover {
-  background: #f4f7ed;
+  background: #f1f5e8;
+  border-color: #c5d0b5;
 }
 .muted {
   color: #939d86;
@@ -1826,21 +1847,26 @@ svg {
 .segmented {
   display: inline-flex;
   gap: 4px;
-  background: #edf0e5;
-  border: 1px solid #e6eadb;
+  background: #eaeee2;
+  border: 1px solid #e1e6d5;
   padding: 4px;
-  border-radius: 8px;
+  border-radius: 10px;
 }
 .segmented button {
   padding: 9px 13px;
   font-size: 10px;
-  color: #929d82;
-  border-radius: 5px;
+  color: #7d8970;
+  border-radius: 7px;
+  transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+.segmented button:hover:not(.active) {
+  color: #465d3f;
 }
 .segmented button.active {
-  background: #fff;
-  color: #556e43;
-  box-shadow: 0 1px 4px #3c573f0d;
+  background: var(--paper);
+  color: #3d5737;
+  font-weight: 600;
+  box-shadow: 0 1px 4px rgba(42, 62, 44, 0.08);
 }
 .feed-toolbar select {
   font-size: 10px;
@@ -1855,10 +1881,16 @@ svg {
   gap: 16px;
 }
 .feed-entry {
-  background: #fff;
+  background: var(--paper);
   border: 1px solid var(--border);
-  border-radius: 11px;
+  border-radius: 13px;
   padding: 21px 24px 0;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.16s ease, box-shadow 0.18s ease, transform 0.16s ease;
+}
+.feed-entry:hover {
+  border-color: #d6dcc9;
+  box-shadow: var(--shadow-md);
 }
 .feed-entry-top {
   display: flex;
@@ -1905,8 +1937,9 @@ svg {
   color: #abb59d;
 }
 .feed-stool {
-  background: #f3f5e9;
-  border-radius: 10px;
+  background: #f1f4e6;
+  border: 1px solid #e4e9d6;
+  border-radius: 12px;
   min-height: 77px;
   width: 100px;
   display: flex;
@@ -1915,6 +1948,11 @@ svg {
   flex-shrink: 0;
   overflow: hidden;
   padding: 5px;
+  transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+.feed-entry-content:hover .feed-stool:not(.fake) {
+  background: #e9eedb;
+  border-color: #d6dec4;
 }
 .feed-stool .stool {
   width: 85px;
@@ -1962,40 +2000,71 @@ svg {
   align-items: center;
 }
 .entry-badges > span {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 4px;
-  border-radius: 4px;
+  border-radius: 999px;
+  border: 1px solid #e6eadc;
   background: #f3f5ec;
-  padding: 4px 6px;
-  font-size: 8px;
-  color: #9aa487;
+  padding: 4px 8px;
+  font-size: 9px;
+  font-weight: 550;
+  color: #6d785f;
 }
 .entry-badges .rating-badge {
-  background: #fbf6e7;
-  color: #b2a16a;
+  background: #fcf6e4;
+  border-color: #ede1b8;
+  color: #967f3f;
 }
 .rating-badge > svg {
-  fill: #e7d99c;
-  stroke: #cbb770;
+  fill: #ecd078;
+  stroke: #c4a64a;
+}
+.entry-badges .perfect-badge {
+  background: #eaf3e0;
+  border-color: #cfe0bc;
+  color: #3f6632;
+}
+.entry-badges .tryhard-badge {
+  background: #fceee6;
+  border-color: #f0cfbd;
+  color: #a9471f;
+}
+.entry-badges .smell-badge {
+  background: #f6f1e1;
+  border-color: #e5d8b2;
+  color: #7c682b;
 }
 .entry-badges .blood-badge {
-  background: #fbefeb;
-  color: #bd9789;
+  background: #fbece9;
+  border-color: #ecc9c2;
+  color: #a1443a;
 }
 .cheers-button {
   display: flex;
   align-items: center;
   gap: 6px;
   font-size: 9px;
-  color: #a3ac93;
-  padding: 5px 8px;
+  font-weight: 550;
+  color: #849076;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid transparent;
   white-space: nowrap;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+}
+.cheers-button:hover {
+  background: #f2f5ea;
+  border-color: #dfe6d1;
+  color: #4f6a3f;
+}
+.cheers-button:active {
+  transform: scale(0.96);
 }
 .cheers-button.active {
-  background: #edf2df;
-  color: #7c945e;
-  border-radius: 5px;
+  background: #e9f1d9;
+  border-color: #c8d9ae;
+  color: #436131;
 }
 .empty-state {
   min-height: 240px;
@@ -2152,10 +2221,11 @@ svg {
   gap: 23px;
 }
 .content-card {
-  background: #fff;
+  background: var(--paper);
   border: 1px solid var(--border);
   padding: 25px;
-  border-radius: 11px;
+  border-radius: 13px;
+  box-shadow: var(--shadow-sm);
 }
 .content-card .aside-heading h3 {
   font-size: 14px;
@@ -2234,9 +2304,16 @@ svg {
   justify-content: space-between;
   align-items: center;
   font-size: 10px;
-  color: #99a589;
-  margin-top: 18px;
+  color: #7c8a6d;
+  padding: 10px 0 0;
+  margin-top: 10px;
+  border-top: 1px solid #edf0e5;
   gap: 10px;
+}
+.extras-card > h3 + div {
+  border-top: 0;
+  padding-top: 0;
+  margin-top: 0;
 }
 .extras-card > div > span {
   display: flex;
@@ -2244,8 +2321,9 @@ svg {
   gap: 7px;
 }
 .extras-card b {
-  color: #7d9168;
+  color: #41583e;
   font-size: 12px;
+  font-weight: 700;
 }
 .heatmap-card {
   margin-top: 23px;
@@ -3514,7 +3592,8 @@ svg {
   .topbar {
     height: 65px;
     padding: 0 19px;
-    background: #fdfdfa;
+    background: rgba(252, 252, 246, 0.94);
+    backdrop-filter: blur(8px);
     gap: 12px;
   }
   .breadcrumb {
@@ -4020,8 +4099,9 @@ svg {
     left: 0;
     right: 0;
     padding: 9px 12px calc(9px + env(safe-area-inset-bottom));
-    background: #fdfefaf5;
-    border-top: 1px solid #e1e7d7;
+    background: rgba(252, 253, 248, 0.94);
+    border-top: 1px solid #dfe5d5;
+    box-shadow: 0 -4px 18px rgba(34, 49, 39, 0.06);
     backdrop-filter: blur(16px);
     z-index: 30;
   }
@@ -4032,15 +4112,17 @@ svg {
     justify-content: center;
     gap: 5px;
     font-size: 8px;
-    color: #a0ac90;
+    color: #889578;
     min-width: 60px;
     padding: 4px 7px;
+    transition: color 0.15s ease, transform 0.12s ease;
   }
   .mobile-nav > button > svg {
     stroke-width: 1.6;
   }
   .mobile-nav > button.active {
-    color: #5a7846;
+    color: #365934;
+    font-weight: 600;
   }
   .mobile-nav > button.active > svg {
     stroke-width: 2;

@@ -678,6 +678,9 @@ export const spanish: Record<string, string> = {
   "Could not take this photo. Please close the camera and try again.":
     "No se ha podido hacer la foto. Cierra la cámara e inténtalo de nuevo.",
   "Use phone camera": "Usar cámara del teléfono",
+  "Open phone camera app": "Abrir la cámara del teléfono",
+  Tryhard: "A tope",
+  "Tryhard mode": "Esfuerzo épico",
   "Starting camera…": "Abriendo cámara…",
   "Delete entry": "Eliminar registro",
   "Delete this log?": "¿Eliminar este registro?",

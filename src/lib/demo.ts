@@ -82,6 +82,7 @@ export function seedEntries(): Entry[] {
           rating: fake ? 0 : [4, 5, 3, 4, 5][(d + person + n) % 5],
           blood: false,
           perfect: !fake && (d + person + n) % 4 === 0,
+          tryhard: !fake && (d + person + n) % 7 === 0,
           fake,
           terrible_smell: !fake && (d + person) % 6 === 0,
           visibility: "circle",

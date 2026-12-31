@@ -7,32 +7,53 @@
   height: 380px;
   width: 100%;
   border-radius: 12px;
-  background: #e7eadd;
+  border: 1px solid #e1e5d8;
+  background: #e9eddf;
   font-family: inherit;
   z-index: 0;
+  box-shadow: inset 0 1px 4px rgba(32, 48, 36, 0.06);
 }
 .current-location-map .pin-map-canvas {
   height: 225px;
   border-radius: 0;
+  border: 0;
 }
 .besit-map-pin {
   display: grid;
   place-items: center;
-  background: #304d3c;
+  background: linear-gradient(145deg, #3c6047, #2b4735);
   color: white;
-  border: 3px solid white;
+  border: 3px solid #fffef9;
   border-radius: 50% 50% 50% 8px;
-  box-shadow: 0 2px 8px #0005;
-  font: bold 15px system-ui;
+  box-shadow: 0 4px 12px rgba(24, 42, 30, 0.34);
+  font: 700 15px "Manrope", system-ui, sans-serif;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+.besit-map-pin:hover {
+  transform: scale(1.06);
+  box-shadow: 0 6px 16px rgba(24, 42, 30, 0.42);
 }
 .besit-map-pin.is-cluster {
   border-radius: 50%;
-  background: #dce8b9;
+  background: linear-gradient(145deg, #e5efd0, #d3e1b2);
   border: 3px solid #304d3c;
-  color: #233e2e;
+  color: #203a2a;
 }
 .pin-map .leaflet-control a {
   color: #304d3c;
+  background: #fffef9;
+  border-color: #dde3d3;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+.pin-map .leaflet-control a:hover {
+  background: #f0f4e7;
+  color: #1f3626;
+}
+.pin-map .leaflet-control-zoom {
+  border: 1px solid #d9dfd0;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(30, 44, 33, 0.12);
 }
 .pin-map .leaflet-control-zoom a {
   min-height: 36px;
@@ -41,6 +62,9 @@
 }
 .pin-map .leaflet-control-attribution {
   font-size: 10px;
+  background: rgba(255, 254, 249, 0.85);
+  backdrop-filter: blur(4px);
+  border-top-left-radius: 6px;
 }
 .map-tile-note {
   position: absolute;
@@ -48,10 +72,13 @@
   bottom: 24px;
   left: 10px;
   right: 10px;
-  background: #fffe;
+  background: rgba(255, 254, 249, 0.94);
+  border: 1px solid #e2e6da;
+  color: #38493b;
   padding: 6px 10px;
-  font: 12px system-ui;
+  font: 12px "DM Sans", system-ui, sans-serif;
   border-radius: 8px;
+  box-shadow: 0 4px 14px rgba(30, 44, 33, 0.08);
   pointer-events: none;
 }
 .locations-card {
@@ -61,15 +88,21 @@
   margin: 8px 0 16px;
 }
 .map-empty {
-  border: 1px dashed #c3cdb6;
+  border: 1px dashed #c8d2bb;
   border-radius: 12px;
+  background: #fafbf6;
   padding: 28px 18px;
   text-align: center;
   color: #6b796b;
+  line-height: 1.6;
 }
 .sketch-location-note {
-  font: 14px system-ui;
-  padding: 10px;
+  font: 13px/1.5 "DM Sans", system-ui, sans-serif;
+  padding: 10px 12px;
+  margin-top: 10px;
+  border-radius: 6px;
+  border: 1px dashed #c9d2bc;
+  background: #f6f8f0;
   color: #304d3c;
 }
 .sketch-location .sketch-map-button {
