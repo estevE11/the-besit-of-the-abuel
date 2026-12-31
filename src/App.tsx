@@ -14,6 +14,7 @@ import {
   ChartNoAxesCombined,
   Sparkles,
   Users,
+  CalendarRange,
   Settings as SettingsIcon,
   Bell,
   ArrowUpRight,
@@ -39,6 +40,7 @@ const Wrapped = lazy(() =>
   import("./components/StatsPages").then((m) => ({ default: m.Wrapped })),
 );
 const Circle = lazy(() => import("./components/Circle"));
+const Recaps = lazy(() => import("./components/Recaps"));
 import type { InstallEvent } from "./components/Settings";
 import { enablePush } from "./lib/notifications";
 const Settings = lazy(() =>
@@ -61,11 +63,13 @@ const navigation: {
   { id: "stats", label: "Stats", icon: ChartNoAxesCombined },
   { id: "circle", label: "Your circle", icon: Users },
   { id: "wrapped", label: "Year in review", icon: Sparkles, sub: "NEW" },
+  { id: "recaps", label: "Recaps", icon: CalendarRange },
 ];
 const pageNames: Record<Page, string> = {
   log: "Your daily ritual",
   feed: "Feed",
   stats: "A little perspective",
+  recaps: "Recaps",
   wrapped: "Year in review",
   circle: "Your inner circle",
   settings: "Your preferences",
@@ -76,7 +80,7 @@ export default function App() {
     if (new URLSearchParams(location.search).has("entry")) return "feed";
     const p = new URLSearchParams(location.search).get("page") as Page;
     return p &&
-      ["log", "feed", "stats", "wrapped", "circle", "settings"].includes(p)
+      ["log", "feed", "stats", "recaps", "wrapped", "circle", "settings"].includes(p)
       ? p
       : "feed";
   });
@@ -453,7 +457,12 @@ export default function App() {
                     onEdit={setEditing}
                   />
                 )}
-                {page === "stats" && <StatsView data={data} />}
+                {page === "stats" && (
+                  <StatsView data={data} navigate={navigate} />
+                )}
+                {page === "recaps" && (
+                  <Recaps data={data} notify={notify} navigate={navigate} />
+                )}
                 {page === "wrapped" && <Wrapped data={data} notify={notify} />}
                 {page === "circle" && (
                   <Circle

@@ -1,0 +1,720 @@
+.recaps-view {
+  max-width: 1000px;
+  margin: 0 auto;
+  min-width: 0;
+}
+
+.recaps-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 13px;
+  border-radius: 999px;
+  border: 1px solid #dbe2cc;
+  background: #eff3e6;
+  color: #4f6743;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.recaps-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.recaps-segmented-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.recaps-controls .segmented {
+  max-width: 100%;
+}
+
+.recaps-controls .segmented button {
+  padding: 9px 14px;
+  font-size: 11px;
+  font-weight: 550;
+  white-space: nowrap;
+}
+
+.recap-stepper {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 4px;
+  min-width: 0;
+}
+
+.recap-step-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 7px;
+  color: #4b6541;
+  background: #f5f7ef;
+  flex-shrink: 0;
+  transition: background 0.15s ease;
+}
+
+.recap-step-btn:hover:not(:disabled) {
+  background: #e7edd9;
+}
+
+.recap-step-btn:disabled {
+  opacity: 0.35;
+}
+
+.recap-period-label {
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--ink);
+  padding: 0 10px;
+  text-align: center;
+  white-space: nowrap;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.recap-hero {
+  border-radius: 14px;
+  padding: 28px 32px;
+  background: #e5ebcc;
+  border: 1px solid #dbe3be;
+  color: #304d3c;
+  margin-bottom: 20px;
+  min-width: 0;
+}
+
+.recap-hero.is-circle {
+  background: linear-gradient(135deg, #e5ebcc 0%, #edf2dc 65%, #e3ecd0 100%);
+}
+
+.recap-hero-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  color: #6f8256;
+}
+
+.recap-delta {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0;
+  background: #f6f8ed;
+  color: #4b6541;
+  border: 1px solid #d4dec0;
+}
+
+.recap-delta.up {
+  background: #d6e6be;
+  color: #294c2c;
+  border-color: #c1d8a3;
+}
+
+.recap-delta.down {
+  background: #f7e6df;
+  color: #824431;
+  border-color: #e8cbc0;
+}
+
+.recap-hero-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 20px 0 24px;
+}
+
+.recap-big-number {
+  font-family: "Manrope", sans-serif;
+  font-size: 68px;
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -3.5px;
+  color: #2f4b3a;
+}
+
+.recap-big-number > span {
+  display: block;
+  font-family: "DM Sans", sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: #60784e;
+  margin-top: 8px;
+}
+
+.recap-hero-sub {
+  font-size: 12px;
+  color: #5c754d;
+  line-height: 1.6;
+  max-width: 280px;
+}
+
+.recap-hero-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  padding-top: 20px;
+  border-top: 1px solid #ccd7ad;
+}
+
+.recap-hero-metrics > div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.recap-metric-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10px;
+  font-weight: 600;
+  color: #6f8256;
+}
+
+.recap-hero-metrics strong {
+  font-family: "Manrope", sans-serif;
+  font-size: 26px;
+  font-weight: 750;
+  letter-spacing: -0.8px;
+  color: #2f4b3a;
+  line-height: 1.1;
+}
+
+.recap-hero-metrics strong.recap-metric-compact {
+  font-size: 18px;
+  letter-spacing: -0.3px;
+  padding-top: 4px;
+}
+
+.recap-hero-metrics strong small {
+  font-family: "DM Sans", sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  color: #748a5b;
+  margin-left: 2px;
+  letter-spacing: 0;
+}
+
+.recap-chart-card {
+  margin-bottom: 20px;
+  min-width: 0;
+}
+
+.recap-bar-chart {
+  display: grid;
+  grid-template-columns: repeat(var(--days-count), minmax(0, 1fr));
+  gap: 10px;
+  align-items: end;
+  height: 160px;
+  margin-top: 20px;
+  min-width: 0;
+}
+
+.recap-bar-chart.is-month {
+  gap: 4px;
+  height: 142px;
+}
+
+.recap-bar-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  height: 100%;
+  min-width: 0;
+}
+
+.recap-bar-count {
+  font-size: 10px;
+  font-weight: 600;
+  color: #6e815c;
+  min-height: 14px;
+  line-height: 14px;
+}
+
+.recap-bar-chart.is-month .recap-bar-count {
+  font-size: 9px;
+}
+
+.recap-bar-track {
+  width: 100%;
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  min-height: 0;
+}
+
+.recap-bar-fill {
+  width: 100%;
+  max-width: 44px;
+  border-radius: 6px 6px 2px 2px;
+  background: #cfe0b0;
+  transition: height 0.25s ease;
+}
+
+.recap-bar-chart.is-month .recap-bar-fill {
+  border-radius: 3px 3px 1px 1px;
+}
+
+.recap-bar-col.is-empty .recap-bar-fill {
+  background: #eef1e6;
+}
+
+.recap-bar-col.is-peak .recap-bar-fill {
+  background: var(--green);
+}
+
+.recap-bar-col.is-peak .recap-bar-count {
+  color: var(--green);
+}
+
+.recap-bar-label {
+  font-size: 10px;
+  color: #879379;
+  min-height: 14px;
+  line-height: 14px;
+  white-space: nowrap;
+}
+
+.recap-bar-chart.is-month .recap-bar-label {
+  font-size: 9px;
+}
+
+.recap-highlights {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.recap-highlight-card {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.recap-highlight-visual {
+  width: 56px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: #f2f5ea;
+  color: var(--green);
+  margin: 4px 0 2px;
+}
+
+.recap-highlight-visual .stool {
+  width: 44px;
+  height: 28px;
+  color: #8a6c4b;
+}
+
+.recap-highlight-visual.muted {
+  color: #9ba58e;
+}
+
+.recap-highlight-card strong {
+  font-family: "Manrope", sans-serif;
+  font-size: 18px;
+  font-weight: 750;
+  letter-spacing: -0.4px;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.recap-highlight-card p {
+  font-size: 11px;
+  color: #7d8972;
+  line-height: 1.5;
+}
+
+.recap-empty-friends {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+  background: #fbfcf7;
+  border-style: dashed;
+  border-color: #d2dac3;
+}
+
+.recap-empty-friends-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: #e9efda;
+  color: var(--green);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.recap-empty-friends > div {
+  flex: 1;
+  min-width: 180px;
+}
+
+.recap-empty-friends h3 {
+  font-size: 15px;
+  margin-bottom: 4px;
+}
+
+.recap-empty-friends p {
+  font-size: 12px;
+  color: #7d8972;
+  line-height: 1.5;
+}
+
+.recap-awards-section {
+  margin-bottom: 20px;
+}
+
+.recap-section-heading {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink);
+  margin-bottom: 12px;
+}
+
+.recap-section-heading h3 {
+  font-size: 15px;
+}
+
+.recap-awards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.recap-award-card {
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.recap-award-top {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.recap-award-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: #eef2e2;
+  color: #36523e;
+}
+
+.recap-award-icon.is-regular {
+  background: #f5ebd1;
+  color: #826220;
+}
+
+.recap-award-icon.is-rated {
+  background: #e9f0dc;
+  color: #3d6338;
+}
+
+.recap-award-icon.is-perfect {
+  background: #ece8f7;
+  color: #5b4885;
+}
+
+.recap-award-icon.is-fake {
+  background: #f2ece6;
+  color: #77604c;
+}
+
+.recap-award-person {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.recap-award-person > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.recap-award-person strong {
+  font-size: 15px;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.recap-award-person span {
+  font-size: 11px;
+  color: #7d8972;
+}
+
+.recap-leaderboard-card {
+  margin-bottom: 20px;
+  min-width: 0;
+}
+
+.recap-leaderboard {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.recap-leader-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid #ecefe5;
+  border-radius: 10px;
+  background: #fcfdf9;
+  min-width: 0;
+}
+
+.recap-leader-row.is-viewer {
+  background: #f3f7e8;
+  border-color: #d9e3c6;
+}
+
+.recap-rank {
+  width: 22px;
+  text-align: center;
+  font-family: "Manrope", sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  color: #768863;
+  flex-shrink: 0;
+}
+
+.recap-leader-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.recap-leader-name-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+
+.recap-leader-name-row strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--ink);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.recap-you-pill {
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: #dce6c7;
+  color: #36523e;
+  flex-shrink: 0;
+}
+
+.recap-leader-count {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  font-family: "Manrope", sans-serif;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--green);
+  flex-shrink: 0;
+}
+
+.recap-leader-count small {
+  font-family: "DM Sans", sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+  color: #829172;
+}
+
+.recap-leader-bar {
+  width: 100%;
+  height: 7px;
+  border-radius: 999px;
+  background: #eaeee2;
+  overflow: hidden;
+}
+
+.recap-leader-bar > div {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--green);
+  transition: width 0.25s ease;
+}
+
+.recap-leader-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  font-size: 10px;
+  color: #77866b;
+}
+
+.recap-leader-meta > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.recap-leader-type .stool {
+  width: 22px;
+  height: 14px;
+  color: #8a6c4b;
+}
+
+.recap-actions {
+  display: flex;
+  justify-content: center;
+  margin-top: 8px;
+}
+
+@media (max-width: 820px) {
+  .recap-highlights {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .recap-hero {
+    padding: 22px 18px;
+  }
+
+  .recap-hero-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 12px;
+  }
+
+  .recap-big-number {
+    font-size: 54px;
+    letter-spacing: -2.5px;
+  }
+
+  .recap-stepper {
+    width: 100%;
+  }
+
+  .recap-awards-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .recap-bar-chart {
+    gap: 6px;
+  }
+
+  .recap-bar-chart.is-month {
+    gap: 2px;
+  }
+}
+
+@media (max-width: 420px) {
+  .recaps-controls .segmented {
+    width: 100%;
+  }
+
+  .recaps-controls .segmented button {
+    flex: 1;
+    padding: 9px 10px;
+    text-align: center;
+  }
+
+  .recaps-segmented-row {
+    width: 100%;
+  }
+
+  .recap-period-label {
+    font-size: 11px;
+    padding: 0 4px;
+  }
+
+  .recap-highlights {
+    grid-template-columns: 1fr;
+  }
+
+  .recap-leader-row {
+    padding: 10px;
+    gap: 9px;
+  }
+
+  .recap-rank {
+    width: 18px;
+    font-size: 12px;
+  }
+
+  .recap-bar-chart.is-week .recap-bar-label {
+    font-size: 9px;
+  }
+
+  .recap-bar-chart.is-month .recap-bar-label {
+    font-size: 8px;
+  }
+}

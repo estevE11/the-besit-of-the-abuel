@@ -85,7 +85,14 @@ export type Profile = {
   avatar_color: string;
 };
 export type Friend = Profile & { notify: boolean };
-export type Page = "log" | "feed" | "stats" | "wrapped" | "circle" | "settings";
+export type Page =
+  | "log"
+  | "feed"
+  | "stats"
+  | "recaps"
+  | "wrapped"
+  | "circle"
+  | "settings";
 
 export function normalizeEntry(raw: EntryInput): EntryInput {
   return raw.fake
