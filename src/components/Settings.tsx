@@ -24,7 +24,6 @@ import { api, supabase } from "../lib/supabase";
 import { enablePush } from "../lib/notifications";
 import { clearQueue } from "../lib/offline";
 import { browserZone, zoneSchema } from "../lib/model";
-import { syncProfileForm, type ProfileFormState } from "../lib/syncHelpers";
 import type { AppData } from "../lib/useData";
 import LanguageSelect from "./LanguageSelect";
 import { entryPushCopy } from "../lib/push-copy";
@@ -47,23 +46,14 @@ export default function Settings({
   install: () => void;
   installEvent: InstallEvent | null;
 }) {
-  const [form, setForm] = useState<ProfileFormState>(() => ({
-    profileId: data.profile.id,
-    name: data.profile.display_name,
-    zone: data.profile.timezone,
-    nameDirty: false,
-    zoneDirty: false,
-  }));
+  const [name, setName] = useState(data.profile.display_name);
+  const [zone, setZone] = useState(data.profile.timezone);
   const [devicePush, setDevicePush] = useState<boolean | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [saved, setSaved] = useState(false);
   const [deleteConfirm, setDeleteConfirm] = useState(false);
   const [deleteWord, setDeleteWord] = useState("");
-
-  useEffect(() => {
-    setForm((current) => syncProfileForm(current, data.profile));
-  }, [data.profile.id, data.profile.display_name, data.profile.timezone]);
 
   useEffect(() => {
     if (
@@ -94,16 +84,8 @@ export default function Settings({
     setError("");
     setBusy(true);
     try {
-      const tz = zoneSchema.parse(form.zone);
-      const trimmedName = form.name.trim();
-      await data.updateProfile({ display_name: trimmedName, timezone: tz });
-      setForm({
-        profileId: data.profile.id,
-        name: trimmedName,
-        zone: tz,
-        nameDirty: false,
-        zoneDirty: false,
-      });
+      const tz = zoneSchema.parse(zone);
+      await data.updateProfile({ display_name: name.trim(), timezone: tz });
       setSaved(true);
       notify(tr("Your preferences are saved."));
       setTimeout(() => setSaved(false), 2500);
@@ -198,7 +180,7 @@ export default function Settings({
   }
   const zones = Array.from(
     new Set([
-      form.zone,
+      zone,
       browserZone(),
       "Europe/Madrid",
       "America/Chicago",
@@ -230,7 +212,7 @@ export default function Settings({
         <form className="content-card profile-settings" onSubmit={save}>
           <div className="settings-card-heading">
             <Avatar
-              name={form.name || tr("You")}
+              name={name || tr("You")}
               color={data.profile.avatar_color}
               size="large"
             />
@@ -246,14 +228,8 @@ export default function Settings({
           <label>
             {tr("What should we call you?")}
             <input
-              value={form.name}
-              onChange={(e) =>
-                setForm((current) => ({
-                  ...current,
-                  name: e.target.value,
-                  nameDirty: true,
-                }))
-              }
+              value={name}
+              onChange={(e) => setName(e.target.value)}
               required
               minLength={1}
               maxLength={40}
@@ -262,14 +238,8 @@ export default function Settings({
           <label>
             {tr("Your stats timezone")}
             <select
-              value={form.zone}
-              onChange={(e) =>
-                setForm((current) => ({
-                  ...current,
-                  zone: e.target.value,
-                  zoneDirty: true,
-                }))
-              }
+              value={zone}
+              onChange={(e) => setZone(e.target.value)}
             >
               {zones.map((z) => (
                 <option key={z}>{z}</option>

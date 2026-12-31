@@ -55,7 +55,6 @@ import {
   isDefinitiveClientError,
   saveEntryWithCleanup,
   shouldRefreshOnVisibility,
-  syncProfileForm,
 } from "../src/lib/syncHelpers";
 import { spanish } from "../src/lib/es";
 
@@ -340,82 +339,6 @@ describe("refresh coalescing, polling constants, and visibility gating", () => {
     expect(shouldRefreshOnVisibility("visible", 0, 100)).toBe(true);
     expect(shouldRefreshOnVisibility("visible", 10_000, 14_999)).toBe(false);
     expect(shouldRefreshOnVisibility("visible", 10_000, 15_000)).toBe(true);
-  });
-});
-
-describe("syncProfileForm", () => {
-  it("resyncs clean fields when server profile loads or refreshes", () => {
-    const initial = {
-      profileId: "u1",
-      name: "You",
-      zone: "UTC",
-      nameDirty: false,
-      zoneDirty: false,
-    };
-    const next = syncProfileForm(initial, {
-      id: "u1",
-      display_name: "Marta",
-      timezone: "Europe/Madrid",
-    });
-    expect(next).toEqual({
-      profileId: "u1",
-      name: "Marta",
-      zone: "Europe/Madrid",
-      nameDirty: false,
-      zoneDirty: false,
-    });
-    expect(
-      syncProfileForm(next, {
-        id: "u1",
-        display_name: "Marta",
-        timezone: "Europe/Madrid",
-      }),
-    ).toBe(next);
-  });
-
-  it("preserves dirty fields while syncing clean fields", () => {
-    const dirtyName = {
-      profileId: "u1",
-      name: "Local Edit",
-      zone: "UTC",
-      nameDirty: true,
-      zoneDirty: false,
-    };
-    const synced = syncProfileForm(dirtyName, {
-      id: "u1",
-      display_name: "Server Name",
-      timezone: "America/Chicago",
-    });
-    expect(synced).toEqual({
-      profileId: "u1",
-      name: "Local Edit",
-      zone: "America/Chicago",
-      nameDirty: true,
-      zoneDirty: false,
-    });
-  });
-
-  it("resets form values and dirty flags when profile ID changes", () => {
-    const dirty = {
-      profileId: "u1",
-      name: "Draft",
-      zone: "Europe/Madrid",
-      nameDirty: true,
-      zoneDirty: true,
-    };
-    expect(
-      syncProfileForm(dirty, {
-        id: "u2",
-        display_name: "Alex",
-        timezone: "America/Chicago",
-      }),
-    ).toEqual({
-      profileId: "u2",
-      name: "Alex",
-      zone: "America/Chicago",
-      nameDirty: false,
-      zoneDirty: false,
-    });
   });
 });
 

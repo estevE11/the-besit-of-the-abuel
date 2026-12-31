@@ -80,34 +80,3 @@ export async function saveEntryWithCleanup<
   }
   return path;
 }
-
-export type ProfileFormState = {
-  profileId: string;
-  name: string;
-  zone: string;
-  nameDirty: boolean;
-  zoneDirty: boolean;
-};
-
-export function syncProfileForm(
-  current: ProfileFormState,
-  profile: { id: string; display_name: string; timezone: string },
-): ProfileFormState {
-  if (current.profileId !== profile.id) {
-    return {
-      profileId: profile.id,
-      name: profile.display_name,
-      zone: profile.timezone,
-      nameDirty: false,
-      zoneDirty: false,
-    };
-  }
-  const nextName = current.nameDirty ? current.name : profile.display_name;
-  const nextZone = current.zoneDirty ? current.zone : profile.timezone;
-  if (nextName === current.name && nextZone === current.zone) return current;
-  return {
-    ...current,
-    name: nextName,
-    zone: nextZone,
-  };
-}
