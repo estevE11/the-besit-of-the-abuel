@@ -5,7 +5,15 @@ import { APP_NAME } from "../lib/brand";
 import { t as tr, tx, getLocale, formatNumber } from "../lib/language";
 import { useState } from "react";
 import { Temporal } from "@js-temporal/polyfill";
-import { Star, Sparkles, Download, Sunrise, Ghost, Check } from "lucide-react";
+import {
+  Star,
+  Sparkles,
+  Download,
+  Sunrise,
+  Ghost,
+  Check,
+  Flame,
+} from "lucide-react";
 import { Stool, Avatar } from "./Art";
 import { StatStrip, WeeklyCard } from "./Stats";
 import { statsFor, yearEntries, localDate, TYPES } from "../lib/model";
@@ -184,6 +192,13 @@ export function StatsView({ data }: { data: AppData }) {
                   ? "—"
                   : `${String(stats.topHour).padStart(2, "0")}:00`}
               </b>
+            </div>
+            <div>
+              <span>
+                <Flame size={17} />
+                {tr("Tryhard")}
+              </span>
+              <b>{stats.tryhard}</b>
             </div>
             <div>
               <span>{tr("Fragrant encounters")}</span>

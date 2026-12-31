@@ -39,6 +39,7 @@
 }
 .feed-weekly-summary .weekly-card {
   padding: 23px 26px 19px;
+  box-shadow: 0 2px 10px rgba(45, 62, 51, 0.04);
 }
 .feed-weekly-summary .aside-heading h3 {
   font-size: 15px;
@@ -184,17 +185,19 @@
     min-height: 64px;
     padding: 0;
     border-radius: 50%;
-    background: #327449;
+    background: linear-gradient(155deg, #3c8454, #28613c);
     color: #fff;
-    box-shadow: 0 4px 14px #234d3033;
+    box-shadow: 0 6px 18px rgba(35, 77, 48, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.2);
     transform: translateY(-8px);
+    transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s ease, background 0.16s ease;
   }
   .mobile-nav > button.mobile-log-button[data-page="log"] > svg {
     width: 34px;
     height: 34px;
     stroke-width: 2.4;
   }
-  .mobile-nav > button.mobile-log-button[data-page="log"]:hover { background: #28613c; }
-  .mobile-nav > button.mobile-log-button[data-page="log"].active { box-shadow: 0 0 0 3px #dce8c9, 0 4px 14px #234d3033; }
+  .mobile-nav > button.mobile-log-button[data-page="log"]:hover { background: linear-gradient(155deg, #34774a, #235735); }
+  .mobile-nav > button.mobile-log-button[data-page="log"]:active { transform: translateY(-6px) scale(0.96); }
+  .mobile-nav > button.mobile-log-button[data-page="log"].active { box-shadow: 0 0 0 3px #dce8c9, 0 6px 18px rgba(35, 77, 48, 0.34); }
   .mobile-nav > button.mobile-log-button[data-page="log"]:focus-visible { outline: 3px solid #243e2d; outline-offset: 4px; }
 }

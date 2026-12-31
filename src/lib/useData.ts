@@ -17,6 +17,7 @@ import {
   clearQueue,
   type PendingEntry,
 } from "./offline";
+import { clearDraft, clearDraftPhoto } from "./draft";
 import {
   POLL_INTERVAL_MS,
   REALTIME_DEBOUNCE_MS,
@@ -341,7 +342,9 @@ export function useData(notify: (message: string) => void) {
     if (!demo && !navigator.onLine)
       throw new Error("Connect to the internet to delete this log.");
     if (!demo && syncing.current)
-      throw new Error("Offline logs are still syncing. Try deleting again in a moment.");
+      throw new Error(
+        "Offline logs are still syncing. Try deleting again in a moment.",
+      );
     if (demo) {
       const next = entries.filter((e) => e.id !== entry.id);
       localStorage.setItem("daily-dump-demo-v1", JSON.stringify(next));
@@ -429,6 +432,8 @@ export function useData(notify: (message: string) => void) {
     );
   }
   async function signOut() {
+    clearDraft(session?.user.id || profile.id);
+    await clearDraftPhoto(session?.user.id || profile.id).catch(() => {});
     if (session) {
       await clearQueue(session.user.id);
       try {

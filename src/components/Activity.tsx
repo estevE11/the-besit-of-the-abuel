@@ -12,6 +12,7 @@ import {
   ChevronRight,
   MapPin,
   ImageIcon,
+  Flame,
 } from "lucide-react";
 import { Avatar, Stool } from "./Art";
 import {
@@ -284,12 +285,20 @@ export function Feed({
                     </span>
                   )}
                   {entry.perfect && (
-                    <span>
+                    <span className="perfect-badge">
                       <Sparkles size={12} />
                       {tr("Perfect")}
                     </span>
                   )}
-                  {entry.terrible_smell && <span>{tr("Very fragrant")}</span>}
+                  {entry.tryhard && (
+                    <span className="tryhard-badge">
+                      <Flame size={12} />
+                      {tr("Tryhard")}
+                    </span>
+                  )}
+                  {entry.terrible_smell && (
+                    <span className="smell-badge">{tr("Very fragrant")}</span>
+                  )}
                   {entry.blood && (
                     <span className="blood-badge">{tr("Blood noted")}</span>
                   )}
@@ -475,9 +484,21 @@ export function EntryDetails({
           </div>
         )}
         <div className="entry-badges">
-          {entry.perfect && <span>{tr("✨ Perfect poop")}</span>}
-          {entry.blood && <span>{tr("Blood noted")}</span>}
-          {entry.terrible_smell && <span>{tr("Terrible smell")}</span>}
+          {entry.perfect && (
+            <span className="perfect-badge">{tr("✨ Perfect poop")}</span>
+          )}
+          {entry.tryhard && (
+            <span className="tryhard-badge">
+              <Flame size={12} />
+              {tr("Tryhard")}
+            </span>
+          )}
+          {entry.blood && (
+            <span className="blood-badge">{tr("Blood noted")}</span>
+          )}
+          {entry.terrible_smell && (
+            <span className="smell-badge">{tr("Terrible smell")}</span>
+          )}
           {entry.visibility === "private" && (
             <span>
               <LockKeyhole size={12} />
