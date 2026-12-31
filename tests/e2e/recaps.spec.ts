@@ -139,7 +139,7 @@ test("renders Recaps cleanly in Spanish and fits a 320px phone without overflow"
   ).toBeLessThanOrEqual(320);
 
   // Mobile bottom nav stays strictly 3 buttons
-  const bottom = page.getByRole("navigation", { name: "Mobile navigation" });
+  const bottom = page.getByRole("navigation", { name: "Navegación móvil" });
   await expect(bottom.getByRole("button")).toHaveCount(3);
   expect(errors).toEqual([]);
 });
