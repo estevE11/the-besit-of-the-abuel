@@ -198,3 +198,64 @@
   .mobile-nav > button.mobile-log-button[data-page="log"].active { box-shadow: 0 0 0 3px #dce8c9, 0 4px 14px #234d3033; }
   .mobile-nav > button.mobile-log-button[data-page="log"]:focus-visible { outline: 3px solid #243e2d; outline-offset: 4px; }
 }
+
+.stats-recaps-shortcut {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin: 0 0 22px;
+  padding: 18px 22px;
+  border-radius: 12px;
+  border: 1px solid #dbe3be;
+  background: #eef3df;
+  color: #304d3c;
+  width: 100%;
+  text-align: left;
+  transition: background 0.15s ease;
+}
+.stats-recaps-shortcut:hover {
+  background: #e5ecd2;
+}
+.stats-recaps-shortcut-main {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  flex: 1;
+}
+.stats-recaps-shortcut-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--green);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 1px solid #dbe3be;
+}
+.stats-recaps-shortcut strong {
+  display: block;
+  font-family: "Manrope", sans-serif;
+  font-size: 14px;
+  font-weight: 750;
+  color: #2f4b3a;
+}
+.stats-recaps-shortcut span.shortcut-sub {
+  display: block;
+  font-size: 11px;
+  color: #6b8054;
+  margin-top: 2px;
+}
+.stats-recaps-shortcut-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--green);
+  white-space: nowrap;
+}

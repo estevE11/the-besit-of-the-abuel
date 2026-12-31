@@ -5,12 +5,33 @@ import { APP_NAME } from "../lib/brand";
 import { t as tr, tx, getLocale, formatNumber } from "../lib/language";
 import { useState } from "react";
 import { Temporal } from "@js-temporal/polyfill";
-import { Star, Sparkles, Download, Sunrise, Ghost, Check } from "lucide-react";
+import {
+  Star,
+  Sparkles,
+  Download,
+  Sunrise,
+  Ghost,
+  Check,
+  CalendarRange,
+  ArrowUpRight,
+} from "lucide-react";
 import { Stool, Avatar } from "./Art";
 import { StatStrip, WeeklyCard } from "./Stats";
-import { statsFor, yearEntries, localDate, TYPES } from "../lib/model";
+import {
+  statsFor,
+  yearEntries,
+  localDate,
+  TYPES,
+  type Page,
+} from "../lib/model";
 import type { AppData } from "../lib/useData";
-export function StatsView({ data }: { data: AppData }) {
+export function StatsView({
+  data,
+  navigate,
+}: {
+  data: AppData;
+  navigate: (p: Page) => void;
+}) {
   const [person, setPerson] = useState(data.profile.id);
   const [period, setPeriod] = useState("year");
   const p =
@@ -88,6 +109,27 @@ export function StatsView({ data }: { data: AppData }) {
         </span>
       </div>
       <StatStrip entries={filtered} zone={p.timezone} />
+      <button
+        type="button"
+        className="stats-recaps-shortcut"
+        onClick={() => navigate("recaps")}
+      >
+        <span className="stats-recaps-shortcut-main">
+          <span className="stats-recaps-shortcut-icon">
+            <CalendarRange size={20} />
+          </span>
+          <span>
+            <strong>{tr("Weekly & monthly recaps")}</strong>
+            <span className="shortcut-sub">
+              {tr("Compare periods, see streaks, and check the circle leaderboard.")}
+            </span>
+          </span>
+        </span>
+        <span className="stats-recaps-shortcut-cta">
+          {tr("Open recaps")}
+          <ArrowUpRight size={15} />
+        </span>
+      </button>
       <section
         className="content-card locations-card"
         aria-label={tr("Where it happened")}
