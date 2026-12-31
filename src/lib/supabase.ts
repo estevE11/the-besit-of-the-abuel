@@ -11,6 +11,14 @@ export const supabase =
         },
       })
     : null;
+export class ApiError extends Error {
+  status: number;
+  constructor(message: string, status: number) {
+    super(message);
+    this.name = "ApiError";
+    this.status = status;
+  }
+}
 export async function api<T>(
   path: string,
   body: unknown,
@@ -28,6 +36,9 @@ export async function api<T>(
   });
   const result = await response.json().catch(() => ({}));
   if (!response.ok)
-    throw new Error(result.error || "Could not save. Please try again.");
+    throw new ApiError(
+      result.error || "Could not save. Please try again.",
+      response.status,
+    );
   return result;
 }

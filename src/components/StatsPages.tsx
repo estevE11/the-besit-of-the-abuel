@@ -18,18 +18,23 @@ export function StatsView({ data }: { data: AppData }) {
     data.profile;
   const all = data.entries.filter((e) => e.user_id === p.id);
   const today = Temporal.Now.plainDateISO(p.timezone);
-  const filtered = all.filter(
-    (e) =>
-      period === "all" ||
-      (period === "year"
-        ? localDate(e.occurred_at, p.timezone).startsWith(String(today.year))
-        : localDate(e.occurred_at, p.timezone) >=
-          today.subtract({ days: period === "week" ? 6 : 29 }).toString()),
-  );
-  const places = useMemo(
-    () => placesFor(filtered),
-    [data.entries, person, period],
-  );
+  const filtered = useMemo(() => {
+    const todayForZone = Temporal.Now.plainDateISO(p.timezone);
+    return data.entries.filter(
+      (e) =>
+        e.user_id === p.id &&
+        (period === "all" ||
+          (period === "year"
+            ? localDate(e.occurred_at, p.timezone).startsWith(
+                String(todayForZone.year),
+              )
+            : localDate(e.occurred_at, p.timezone) >=
+              todayForZone
+                .subtract({ days: period === "week" ? 6 : 29 })
+                .toString())),
+    );
+  }, [data.entries, p.id, p.timezone, period]);
+  const places = useMemo(() => placesFor(filtered), [filtered]);
   const stats = statsFor(filtered, p.timezone);
   const heat = Array.from({ length: 91 }, (_, i) => {
     const date = today.subtract({ days: 90 - i }).toString();
