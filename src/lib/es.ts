@@ -1,6 +1,7 @@
 // English source messages map to natural Spanish. User-authored content is never translated.
 export const spanish: Record<string, string> = {
-  "Offline logs are still syncing. Try deleting again in a moment.": "Los registros sin conexión se están sincronizando. Intenta eliminarlo de nuevo en un momento.",
+  "Offline logs are still syncing. Try deleting again in a moment.":
+    "Los registros sin conexión se están sincronizando. Intenta eliminarlo de nuevo en un momento.",
   "No photo was returned. Please try taking the photo again.":
     "No se ha recibido ninguna foto. Intenta hacerla de nuevo.",
   "Preparing photo…": "Preparando foto…",
@@ -691,4 +692,8 @@ export const spanish: Record<string, string> = {
     "Solo puedes eliminar tus propios registros.",
   "Connect to the internet to delete this log.":
     "Conéctate a internet para eliminar este registro.",
+  "Could not restore the draft picture. Please attach it again.":
+    "No se pudo recuperar la foto del borrador. Adjúntala de nuevo.",
+  "This picture could not be saved in your draft. Keep this page open until you log it.":
+    "No se pudo guardar la foto en el borrador. Mantén esta página abierta hasta registrar la entrada.",
 };

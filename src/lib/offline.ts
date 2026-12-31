@@ -5,17 +5,22 @@ export type PendingEntry = {
   input: EntryInput;
   photo?: Blob;
 };
-const database = () =>
+export const openPrivateDatabase = () =>
   new Promise<IDBDatabase>((resolve, reject) => {
-    const request = indexedDB.open("daily-dump-private", 1);
-    request.onupgradeneeded = () =>
-      request.result.createObjectStore("pending", { keyPath: "id" });
+    const request = indexedDB.open("daily-dump-private", 2);
+    request.onupgradeneeded = () => {
+      const db = request.result;
+      if (!db.objectStoreNames.contains("pending"))
+        db.createObjectStore("pending", { keyPath: "id" });
+      if (!db.objectStoreNames.contains("draft-photos"))
+        db.createObjectStore("draft-photos");
+    };
     request.onsuccess = () => resolve(request.result);
     request.onerror = () =>
       reject(new Error("Offline storage is unavailable on this device."));
   });
 export async function queued(userId: string): Promise<PendingEntry[]> {
-  const db = await database();
+  const db = await openPrivateDatabase();
   return new Promise((resolve, reject) => {
     const tx = db.transaction("pending", "readonly");
     const req = tx.objectStore("pending").getAll();
@@ -26,7 +31,7 @@ export async function queued(userId: string): Promise<PendingEntry[]> {
   });
 }
 export async function queue(entry: PendingEntry) {
-  const db = await database();
+  const db = await openPrivateDatabase();
   return new Promise<void>((resolve, reject) => {
     const tx = db.transaction("pending", "readwrite");
     tx.objectStore("pending").put(entry);
@@ -41,7 +46,7 @@ export async function queue(entry: PendingEntry) {
   });
 }
 export async function dequeue(id: string) {
-  const db = await database();
+  const db = await openPrivateDatabase();
   return new Promise<void>((resolve, reject) => {
     const tx = db.transaction("pending", "readwrite");
     tx.objectStore("pending").delete(id);

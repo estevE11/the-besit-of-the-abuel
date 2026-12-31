@@ -114,28 +114,6 @@ export default function App() {
   const [installEvent, setInstallEvent] = useState<InstallEvent | null>(null);
   const [installHelp, setInstallHelp] = useState(false);
   const [activeEntry, setActiveEntry] = useState<Entry | null>(null);
-  const [draftPhotos, setDraftPhotos] = useState<Record<string, Blob>>({});
-  const prevProfileId = useRef(data.profile.id);
-  useEffect(() => {
-    if (prevProfileId.current !== data.profile.id) {
-      setDraftPhotos({});
-      prevProfileId.current = data.profile.id;
-    }
-  }, [data.profile.id]);
-  const updateDraftPhoto = useCallback(
-    (profileId: string, blob?: Blob) => {
-      setDraftPhotos((current) => {
-        if (!blob) {
-          if (!(profileId in current)) return current;
-          const next = { ...current };
-          delete next[profileId];
-          return next;
-        }
-        return { ...current, [profileId]: blob };
-      });
-    },
-    [],
-  );
   const [linkedEntryId, setLinkedEntryId] = useState(
     new URLSearchParams(location.search).get("entry"),
   );
@@ -458,10 +436,6 @@ export default function App() {
                     key={data.profile.id}
                     save={data.save}
                     draftKeyId={data.profile.id}
-                    draftPhoto={draftPhotos[data.profile.id]}
-                    onDraftPhotoChange={(blob) =>
-                      updateDraftPhoto(data.profile.id, blob)
-                    }
                   />
                 </div>
               )}
@@ -524,7 +498,10 @@ export default function App() {
               aria-label={tr(item.label)}
               aria-current={page === item.id ? "page" : undefined}
             >
-              <item.icon size={item.id === "log" ? 34 : 20} aria-hidden="true" />
+              <item.icon
+                size={item.id === "log" ? 34 : 20}
+                aria-hidden="true"
+              />
               {item.id !== "log" && <span>{tr(item.label)}</span>}
             </button>
           ))}

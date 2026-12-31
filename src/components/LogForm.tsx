@@ -22,6 +22,9 @@ import { Stool } from "./Art";
 import { supabase } from "../lib/supabase";
 import {
   loadDraft,
+  loadDraftPhoto,
+  saveDraftPhoto,
+  clearDraftPhoto,
   saveDraft,
   clearDraft,
   isDraftPristine,
@@ -68,8 +71,6 @@ type Props = {
   onDone?: () => void;
   defaultZone?: string;
   draftKeyId?: string;
-  draftPhoto?: Blob;
-  onDraftPhotoChange?: (blob?: Blob) => void;
 };
 export default function LogForm({
   save,
@@ -77,8 +78,6 @@ export default function LogForm({
   onDone,
   defaultZone,
   draftKeyId,
-  draftPhoto,
-  onDraftPhotoChange,
 }: Props) {
   const restoredRef = useRef<LogDraft | null | undefined>(undefined);
   if (restoredRef.current === undefined) {
@@ -105,7 +104,9 @@ export default function LogForm({
   const [rating, setRating] = useState(entry?.rating ?? draft?.rating ?? 0);
   const [hover, setHover] = useState(0);
   const [title, setTitle] = useState(entry?.title ?? draft?.title ?? "");
-  const [comment, setComment] = useState(entry?.comment ?? draft?.comment ?? "");
+  const [comment, setComment] = useState(
+    entry?.comment ?? draft?.comment ?? "",
+  );
   const [blood, setBlood] = useState(entry?.blood ?? draft?.blood ?? false);
   const [perfect, setPerfect] = useState(
     entry?.perfect ?? draft?.perfect ?? false,
@@ -142,10 +143,12 @@ export default function LogForm({
   const [visibility, setVisibility] = useState<"circle" | "private">(
     entry?.visibility || draft?.visibility || "circle",
   );
-  const [photo, setPhoto] = useState<Blob | undefined>(
-    entry ? undefined : draftPhoto,
+  const [photo, setPhoto] = useState<Blob>();
+  const [preparingPhoto, setPhotoBusy] = useState(false);
+  const [restoringPhoto, setRestoringPhoto] = useState(
+    !!(!entry && draftKeyId && draft),
   );
-  const [photoBusy, setPhotoBusy] = useState(false);
+  const photoBusy = preparingPhoto || restoringPhoto;
   const [photoError, setPhotoError] = useState("");
   const [photoUrl, setPhotoUrl] = useState("");
   const [existingPhoto, setExistingPhoto] = useState(entry?.photo_path || null);
@@ -176,7 +179,27 @@ export default function LogForm({
   }, [photo]);
   useEffect(() => () => clearTimeout(timerRef.current), []);
   useEffect(() => {
-    if (entry || !draftKeyId) return;
+    if (entry || !draftKeyId || !draft) return;
+    let active = true;
+    loadDraftPhoto(draftKeyId, draft.id)
+      .then((blob) => {
+        if (active) setPhoto(blob);
+      })
+      .catch(() => {
+        if (active)
+          setPhotoError(
+            tr("Could not restore the draft picture. Please attach it again."),
+          );
+      })
+      .finally(() => {
+        if (active) setRestoringPhoto(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [entry, draftKeyId, draft]);
+  useEffect(() => {
+    if (entry || !draftKeyId || restoringPhoto) return;
     if (skipNextPersistRef.current) {
       skipNextPersistRef.current = false;
       return;
@@ -227,6 +250,7 @@ export default function LogForm({
     coords,
     visibility,
     photo,
+    restoringPhoto,
   ]);
   useEffect(() => {
     const dialog = pickerRef.current;
@@ -254,9 +278,9 @@ export default function LogForm({
       setError((error as Error).message);
     }
   }
-  function updatePhoto(next?: Blob) {
-    setPhoto(next);
-    if (!entry) onDraftPhotoChange?.(next);
+  function removeDraftPhoto() {
+    setPhoto(undefined);
+    if (!entry && draftKeyId) void clearDraftPhoto(draftKeyId).catch(() => {});
   }
   function reset() {
     skipNextPersistRef.current = true;
@@ -273,7 +297,7 @@ export default function LogForm({
     setLocationEnabled(true);
     setLocation("");
     setCoords(null);
-    updatePhoto(undefined);
+    removeDraftPhoto();
     setPhotoError("");
     setExistingPhoto(null);
     setExistingPhotoPreview("");
@@ -373,7 +397,18 @@ export default function LogForm({
     setPhotoBusy(true);
     try {
       const blob = await preparePhoto(file);
-      updatePhoto(blob);
+      if (!entry && draftKeyId) {
+        try {
+          await saveDraftPhoto(draftKeyId, idRef.current, blob);
+        } catch {
+          setPhotoError(
+            tr(
+              "This picture could not be saved in your draft. Keep this page open until you log it.",
+            ),
+          );
+        }
+      }
+      setPhoto(blob);
     } catch (error) {
       setPhotoError(
         (error as Error).message || tr("Could not prepare this picture."),
@@ -713,7 +748,7 @@ export default function LogForm({
                 className="sketch-remove-photo"
                 aria-label={tr("Remove picture")}
                 onClick={() => {
-                  updatePhoto(undefined);
+                  removeDraftPhoto();
                   setPhotoError("");
                   setExistingPhoto(null);
                   setExistingPhotoPreview("");

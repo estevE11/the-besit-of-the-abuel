@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { zoneSchema } from "./model";
+import { openPrivateDatabase } from "./offline";
 
 export const DRAFT_KEY_PREFIX = "daily-dump-log-draft-v1:";
 
@@ -100,4 +101,48 @@ export function clearDraft(
   } catch {
     // Ignore storage errors.
   }
+}
+
+// Blobs belong in IndexedDB: sessionStorage is too small for phone photos.
+async function photoRequest<T>(
+  mode: IDBTransactionMode,
+  operation: (store: IDBObjectStore) => IDBRequest<T>,
+): Promise<T> {
+  const db = await openPrivateDatabase();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction("draft-photos", mode);
+    const request = operation(tx.objectStore("draft-photos"));
+    tx.oncomplete = () => {
+      db.close();
+      resolve(request.result);
+    };
+    tx.onabort = () => {
+      db.close();
+      reject(tx.error || new Error("Could not store the draft picture."));
+    };
+  });
+}
+
+export async function loadDraftPhoto(
+  profileId: string,
+  draftId: string,
+): Promise<Blob | undefined> {
+  const record = await photoRequest<
+    { draftId: string; photo: Blob } | undefined
+  >("readonly", (store) => store.get(profileId));
+  return record?.draftId === draftId ? record.photo : undefined;
+}
+
+export async function saveDraftPhoto(
+  profileId: string,
+  draftId: string,
+  photo: Blob,
+): Promise<void> {
+  await photoRequest("readwrite", (store) =>
+    store.put({ draftId, photo }, profileId),
+  );
+}
+
+export async function clearDraftPhoto(profileId: string): Promise<void> {
+  await photoRequest("readwrite", (store) => store.delete(profileId));
 }
