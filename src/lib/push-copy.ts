@@ -17,6 +17,7 @@ export type PushEntry = {
   fake?: boolean;
   blood?: boolean;
   perfect?: boolean;
+  tryhard?: boolean;
   terrible_smell?: boolean;
   hasPhoto?: boolean;
   unusualPlace?: boolean;
@@ -59,7 +60,9 @@ export function entryPushCopy(
             ? "away"
             : entry.terrible_smell
               ? "smell"
-              : "normal";
+              : entry.tryhard
+                ? "tryhard"
+                : "normal";
   const en = {
     fake: [
       "{name} called a false alarm",
@@ -90,6 +93,11 @@ export function entryPushCopy(
       "{name} left a terrible smell",
       "{name} just cleared the bathroom",
       "{name} dropped a fragrant surprise",
+    ],
+    tryhard: [
+      "{name} went full tryhard on the throne",
+      "{name} gave it 110% effort",
+      "{name} fought for every inch and won",
     ],
     normal: [
       "{name} just took a shit",
@@ -128,6 +136,11 @@ export function entryPushCopy(
       "{name} ha desalojado el baño",
       "{name} ha soltado una sorpresa aromática",
     ],
+    tryhard: [
+      "{name} lo dio todo en el trono",
+      "{name} puso el 110% de esfuerzo",
+      "{name} luchó por cada centímetro y ganó",
+    ],
     normal: [
       "{name} acaba de cagar",
       "{name} se ha quitado un peso de encima",
@@ -149,6 +162,7 @@ export function entryPushCopy(
         named: "Nuevo nacimiento",
         away: "Territorio nuevo",
         smell: "Olor terrible",
+        tryhard: "Esfuerzo épico",
         normal: "Nueva cagada",
       }
     : {
@@ -158,6 +172,7 @@ export function entryPushCopy(
         named: "New arrival",
         away: "New territory",
         smell: "Stink alert",
+        tryhard: "Tryhard mode",
         normal: "Shit happens",
       };
   const details: string[] = [];
@@ -180,6 +195,12 @@ export function entryPushCopy(
       es
         ? "Y con un olor terrible."
         : "And a terrible smell to remember it by.",
+    );
+  if (!entry.fake && entry.tryhard && category !== "tryhard")
+    details.push(
+      es
+        ? "Y con esfuerzo máximo."
+        : "And pure tryhard effort.",
     );
   return {
     title: `${!entry.fake && entry.hasPhoto ? "📷 " : ""}${shortTitles[category]}`,

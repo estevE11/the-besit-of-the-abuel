@@ -45,6 +45,7 @@ export const entrySchema = z
     rating: z.number().int().min(0).max(5),
     blood: z.boolean(),
     perfect: z.boolean(),
+    tryhard: z.boolean().default(false),
     fake: z.boolean(),
     terrible_smell: z.boolean(),
     visibility: z.enum(["circle", "private"]),
@@ -101,6 +102,7 @@ export function normalizeEntry(raw: EntryInput): EntryInput {
         rating: 0,
         blood: false,
         perfect: false,
+        tryhard: false,
         terrible_smell: false,
         location_shared: false,
         location: null,
@@ -193,6 +195,7 @@ export function statsFor(entries: Entry[], zone: string) {
       ? real.reduce((n, e) => n + e.rating, 0) / real.length
       : 0,
     perfect: real.filter((e) => e.perfect).length,
+    tryhard: real.filter((e) => e.tryhard).length,
     blood: real.filter((e) => e.blood).length,
     smell: real.filter((e) => e.terrible_smell).length,
     counts,

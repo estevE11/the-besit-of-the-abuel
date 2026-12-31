@@ -3,6 +3,12 @@ import { Camera, LoaderCircle } from "lucide-react";
 import Modal from "./Modal";
 import { t as tr } from "../lib/language";
 import "./CameraCapture.css";
+
+function isPermissionError(err: unknown): boolean {
+  const name = (err as { name?: string } | null)?.name;
+  return name === "NotAllowedError" || name === "PermissionDeniedError";
+}
+
 export default function CameraCapture({
   onCapture,
   onClose,
@@ -21,26 +27,56 @@ export default function CameraCapture({
   }
   useEffect(() => {
     let active = true;
-    async function start() {
-      try {
-        if (!navigator.mediaDevices?.getUserMedia)
-          throw new Error("Unavailable");
-        const camera = await navigator.mediaDevices.getUserMedia({
+    async function acquireStream(): Promise<MediaStream> {
+      const attempts: MediaStreamConstraints[] = [
+        {
           audio: false,
           video: {
             facingMode: { ideal: "environment" },
             width: { ideal: 1600 },
             height: { ideal: 1200 },
           },
-        });
+        },
+        { audio: false, video: { facingMode: "environment" } },
+        { audio: false, video: true },
+      ];
+      let lastError: unknown;
+      for (const constraints of attempts) {
+        try {
+          return await navigator.mediaDevices.getUserMedia(constraints);
+        } catch (err) {
+          lastError = err;
+          if (isPermissionError(err)) throw err;
+        }
+      }
+      throw lastError ?? new Error("Unavailable");
+    }
+    async function start() {
+      try {
+        if (!navigator.mediaDevices?.getUserMedia)
+          throw new Error("Unavailable");
+        const camera = await acquireStream();
         if (!active) {
           camera.getTracks().forEach((track) => track.stop());
           return;
         }
         stream.current = camera;
-        if (video.current) {
-          video.current.srcObject = camera;
-          await video.current.play();
+        const el = video.current;
+        if (el) {
+          el.muted = true;
+          el.playsInline = true;
+          el.setAttribute("playsinline", "");
+          el.srcObject = camera;
+          if (el.readyState >= 2) setReady(true);
+          try {
+            await el.play();
+          } catch (err) {
+            const name = (err as { name?: string } | null)?.name;
+            if (!active || name === "AbortError") return;
+            if (el.readyState >= 2) setReady(true);
+            else throw err;
+          }
+          if (active && el.readyState >= 2) setReady(true);
         }
       } catch {
         if (active) {
@@ -69,6 +105,11 @@ export default function CameraCapture({
       document.removeEventListener("visibilitychange", pause);
     };
   }, []);
+  function markReady() {
+    const el = video.current;
+    if (el && el.readyState >= 1 && el.videoWidth > 0 && el.videoHeight > 0)
+      setReady(true);
+  }
   async function accept(file?: File) {
     if (!file || busy) return;
     setBusy(true);
@@ -126,7 +167,9 @@ export default function CameraCapture({
             muted
             playsInline
             aria-label={tr("Camera preview")}
-            onLoadedData={() => setReady(true)}
+            onLoadedMetadata={markReady}
+            onLoadedData={markReady}
+            onCanPlay={markReady}
           />
         )}
         {error ? (
@@ -145,25 +188,38 @@ export default function CameraCapture({
             </label>
           </>
         ) : (
-          <button
-            className="primary-button"
-            type="button"
-            disabled={!ready || busy}
-            onClick={capture}
-          >
-            {ready && !busy ? (
-              <Camera size={20} />
-            ) : (
-              <LoaderCircle size={20} className="spin" />
-            )}
-            {tr(
-              busy
-                ? "Preparing photo…"
-                : ready
-                  ? "Take photo"
-                  : "Starting camera…",
-            )}
-          </button>
+          <>
+            <button
+              className="primary-button"
+              type="button"
+              disabled={!ready || busy}
+              onClick={capture}
+            >
+              {ready && !busy ? (
+                <Camera size={20} />
+              ) : (
+                <LoaderCircle size={20} className="spin" />
+              )}
+              {tr(
+                busy
+                  ? "Preparing photo…"
+                  : ready
+                    ? "Take photo"
+                    : "Starting camera…",
+              )}
+            </button>
+            <label className="camera-native-secondary">
+              {tr("Use phone camera")}
+              <input
+                type="file"
+                accept="image/*"
+                capture="environment"
+                aria-label={tr("Open phone camera app")}
+                disabled={busy}
+                onChange={(event) => void accept(event.target.files?.[0])}
+              />
+            </label>
+          </>
         )}
       </div>
     </Modal>

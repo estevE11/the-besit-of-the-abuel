@@ -17,6 +17,14 @@ import {
   clearQueue,
   type PendingEntry,
 } from "./offline";
+import { clearDraft, clearDraftPhoto } from "./draft";
+import {
+  POLL_INTERVAL_MS,
+  REALTIME_DEBOUNCE_MS,
+  createRefreshCoalescer,
+  saveEntryWithCleanup,
+  shouldRefreshOnVisibility,
+} from "./syncHelpers";
 
 export function useData(notify: (message: string) => void) {
   const [session, setSession] = useState<Session | null>(null);
@@ -34,6 +42,14 @@ export function useData(notify: (message: string) => void) {
   >([]);
   const currentUser = useRef<string | null>(null);
   const syncing = useRef(false);
+  const lastRefreshSuccess = useRef(0);
+  const refreshImpl = useRef<() => Promise<void>>(async () => {});
+  const coalescedRefresh = useRef<(() => Promise<void>) | null>(null);
+  if (!coalescedRefresh.current) {
+    coalescedRefresh.current = createRefreshCoalescer(() =>
+      refreshImpl.current(),
+    );
+  }
   const demo = !session;
 
   useEffect(() => {
@@ -59,7 +75,7 @@ export function useData(notify: (message: string) => void) {
     };
   }, []);
 
-  const refresh = useCallback(async () => {
+  const runRefresh = useCallback(async () => {
     if (!session || !supabase) return;
     const userId = session.user.id;
     setLoadError("");
@@ -114,9 +130,22 @@ export function useData(notify: (message: string) => void) {
             photo_path: null,
             ...detail,
             ...(coordinates.get(row.id) as
-              { latitude: number; longitude: number } | undefined),
+              | { latitude: number; longitude: number }
+              | undefined),
           } as Entry);
         }
+        if (!data || data.length < 1000) break;
+      }
+      const allReactions: { entry_id: string; user_id: string }[] = [];
+      for (let from = 0; ; from += 1000) {
+        const { data, error } = await supabase
+          .from("reactions")
+          .select("*")
+          .order("entry_id")
+          .order("user_id")
+          .range(from, from + 999);
+        if (error) throw error;
+        if (data) allReactions.push(...data);
         if (!data || data.length < 1000) break;
       }
       if (currentUser.current !== userId) return;
@@ -129,17 +158,19 @@ export function useData(notify: (message: string) => void) {
       );
       setInviteCode(invite.data.code);
       setEntries(all);
-      const react = await supabase.from("reactions").select("*");
-      if (currentUser.current === userId && react.data)
-        setReactions(react.data);
+      setReactions(allReactions);
+      lastRefreshSuccess.current = Date.now();
     } catch (error) {
       if (currentUser.current === userId)
         setLoadError((error as Error).message || "Could not load your data.");
     }
   }, [session?.user.id]);
+  refreshImpl.current = runRefresh;
+  const refresh = useCallback(() => coalescedRefresh.current!(), []);
 
   useEffect(() => {
     currentUser.current = session?.user.id || null;
+    lastRefreshSuccess.current = 0;
     if (!session) {
       setProfile(demoProfile);
       setFriends(demoFriends);
@@ -165,22 +196,37 @@ export function useData(notify: (message: string) => void) {
 
   useEffect(() => {
     if (!session || !supabase) return;
+    let realtimeTimer: number | null = null;
     const channel = supabase
       .channel(`circle-${session.user.id}`)
       .on(
         "postgres_changes",
         { event: "*", schema: "public", table: "entries" },
-        () => refresh(),
+        () => {
+          if (realtimeTimer !== null) window.clearTimeout(realtimeTimer);
+          realtimeTimer = window.setTimeout(() => {
+            realtimeTimer = null;
+            refresh();
+          }, REALTIME_DEBOUNCE_MS);
+        },
       )
       .subscribe();
     const focus = () => {
-      if (document.visibilityState === "visible") refresh();
+      if (
+        shouldRefreshOnVisibility(
+          document.visibilityState,
+          lastRefreshSuccess.current,
+          Date.now(),
+        )
+      )
+        refresh();
     };
     document.addEventListener("visibilitychange", focus);
     const interval = window.setInterval(() => {
       if (document.visibilityState === "visible" && navigator.onLine) refresh();
-    }, 30_000);
+    }, POLL_INTERVAL_MS);
     return () => {
+      if (realtimeTimer !== null) window.clearTimeout(realtimeTimer);
       supabase!.removeChannel(channel);
       document.removeEventListener("visibilitychange", focus);
       window.clearInterval(interval);
@@ -188,17 +234,19 @@ export function useData(notify: (message: string) => void) {
   }, [session, refresh]);
 
   async function send(input: EntryInput, photo?: Blob) {
-    let path = input.photo_path;
-    if (photo) {
-      path = `${session!.user.id}/${input.id}-${crypto.randomUUID()}.jpg`;
-      const { error } = await supabase!.storage
-        .from("entry-photos")
-        .upload(path, photo, { contentType: "image/jpeg", upsert: false });
-      if (error) throw error;
-    }
-    // Keep an uploaded object if the response is lost: the transaction may already have committed.
-    await api("entries", { ...input, photo_path: path });
-    return path;
+    return saveEntryWithCleanup(input, photo, {
+      userId: session!.user.id,
+      upload: async (path, blob) => {
+        const { error } = await supabase!.storage
+          .from("entry-photos")
+          .upload(path, blob, { contentType: "image/jpeg", upsert: false });
+        if (error) throw error;
+      },
+      save: (payload) => api("entries", payload),
+      remove: async (path) => {
+        await supabase!.storage.from("entry-photos").remove([path]);
+      },
+    });
   }
   const syncPending = useCallback(async () => {
     if (!session || !navigator.onLine || syncing.current) return;
@@ -294,7 +342,9 @@ export function useData(notify: (message: string) => void) {
     if (!demo && !navigator.onLine)
       throw new Error("Connect to the internet to delete this log.");
     if (!demo && syncing.current)
-      throw new Error("Offline logs are still syncing. Try deleting again in a moment.");
+      throw new Error(
+        "Offline logs are still syncing. Try deleting again in a moment.",
+      );
     if (demo) {
       const next = entries.filter((e) => e.id !== entry.id);
       localStorage.setItem("daily-dump-demo-v1", JSON.stringify(next));
@@ -382,6 +432,8 @@ export function useData(notify: (message: string) => void) {
     );
   }
   async function signOut() {
+    clearDraft(session?.user.id || profile.id);
+    await clearDraftPhoto(session?.user.id || profile.id).catch(() => {});
     if (session) {
       await clearQueue(session.user.id);
       try {

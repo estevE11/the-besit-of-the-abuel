@@ -5,7 +5,7 @@ import {
   formatNumber,
   getLanguage,
 } from "../lib/language";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   Bell,
   Download,
@@ -48,11 +48,37 @@ export default function Settings({
 }) {
   const [name, setName] = useState(data.profile.display_name);
   const [zone, setZone] = useState(data.profile.timezone);
+  const [devicePush, setDevicePush] = useState<boolean | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [saved, setSaved] = useState(false);
   const [deleteConfirm, setDeleteConfirm] = useState(false);
   const [deleteWord, setDeleteWord] = useState("");
+
+  useEffect(() => {
+    if (
+      data.demo ||
+      !("serviceWorker" in navigator) ||
+      !("PushManager" in window)
+    ) {
+      setDevicePush(false);
+      return;
+    }
+    let active = true;
+    navigator.serviceWorker
+      .getRegistration()
+      .then((registration) => registration?.pushManager.getSubscription())
+      .then((subscription) => {
+        if (active) setDevicePush(Boolean(subscription));
+      })
+      .catch(() => {
+        if (active) setDevicePush(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [data.demo, data.profile.id]);
+
   async function save(e: React.FormEvent) {
     e.preventDefault();
     setError("");
@@ -79,16 +105,36 @@ export default function Settings({
     try {
       if (value) {
         await enablePush(data);
+        setDevicePush(true);
         notify(tr("You’re in the loop. Notifications enabled."));
       } else {
-        await data.updateProfile({ push_enabled: false });
-        const registration = await navigator.serviceWorker.getRegistration();
+        const registration =
+          "serviceWorker" in navigator
+            ? await navigator.serviceWorker.getRegistration()
+            : undefined;
         const subscription = await registration?.pushManager.getSubscription();
         if (subscription) {
-          await api("push", { endpoint: subscription.endpoint }, "DELETE");
+          const result = await api<{ ok: boolean; remaining?: number }>(
+            "push",
+            { endpoint: subscription.endpoint },
+            "DELETE",
+          );
           await subscription.unsubscribe();
+          setDevicePush(false);
+          if ((result.remaining ?? 0) === 0) {
+            await data.updateProfile({ push_enabled: false });
+            notify(tr("Notifications turned off."));
+          } else {
+            notify(
+              tr(
+                "Notifications turned off on this device. Other devices remain enabled.",
+              ),
+            );
+          }
+        } else {
+          setDevicePush(false);
+          notify(tr("Notifications turned off."));
         }
-        notify(tr("Notifications turned off."));
       }
     } catch (e) {
       setError((e as Error).message);
@@ -233,9 +279,9 @@ export default function Settings({
               <strong>{tr("Friend notifications")}</strong>
               <Toggle
                 label={tr("Enable friend notifications")}
-                checked={data.profile.push_enabled}
+                checked={data.profile.push_enabled && devicePush === true}
                 onChange={togglePush}
-                disabled={busy}
+                disabled={busy || (!data.demo && devicePush === null)}
               />
             </div>
             <div className="setting-toggle">
@@ -278,11 +324,23 @@ export default function Settings({
                 "On iPhone: Share → Add to Home Screen, then open the installed app and turn this on. Each device needs permission.",
               )}
             </small>
-            {data.profile.push_enabled && (
-              <button className="text-button" onClick={() => togglePush(true)}>
-                <RefreshCw size={13} />
-                {tr("Enable on this device too")}
-              </button>
+            {data.profile.push_enabled && devicePush === true && (
+              <small>{tr("Active on this device.")}</small>
+            )}
+            {data.profile.push_enabled && devicePush === false && (
+              <>
+                <small>
+                  {tr("Off on this device. Other devices remain enabled.")}
+                </small>
+                <button
+                  className="text-button"
+                  onClick={() => togglePush(true)}
+                  disabled={busy}
+                >
+                  <RefreshCw size={13} />
+                  {tr("Enable on this device too")}
+                </button>
+              </>
             )}
           </section>
           <section className="content-card install-settings">

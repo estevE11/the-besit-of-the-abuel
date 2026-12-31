@@ -436,7 +436,11 @@ export default function App() {
             <>
               {page === "log" && (
                 <div className="log-view">
-                  <LogForm key={data.profile.id} save={data.save} />
+                  <LogForm
+                    key={data.profile.id}
+                    save={data.save}
+                    draftKeyId={data.profile.id}
+                  />
                 </div>
               )}
               <Suspense
@@ -503,7 +507,10 @@ export default function App() {
               aria-label={tr(item.label)}
               aria-current={page === item.id ? "page" : undefined}
             >
-              <item.icon size={item.id === "log" ? 34 : 20} aria-hidden="true" />
+              <item.icon
+                size={item.id === "log" ? 34 : 20}
+                aria-hidden="true"
+              />
               {item.id !== "log" && <span>{tr(item.label)}</span>}
             </button>
           ))}

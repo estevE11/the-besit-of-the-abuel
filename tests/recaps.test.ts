@@ -39,6 +39,7 @@ function makeEntry(overrides: Partial<Entry> = {}): Entry {
     rating: overrides.fake ? 0 : (overrides.rating ?? 4),
     blood: overrides.fake ? false : (overrides.blood ?? false),
     perfect: overrides.fake ? false : (overrides.perfect ?? false),
+    tryhard: overrides.fake ? false : (overrides.tryhard ?? false),
     fake: overrides.fake ?? false,
     terrible_smell: overrides.fake ? false : (overrides.terrible_smell ?? false),
     visibility: overrides.visibility ?? "circle",
