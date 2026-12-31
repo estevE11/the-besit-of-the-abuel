@@ -132,7 +132,6 @@ export default function Settings({
             );
           }
         } else {
-          await data.updateProfile({ push_enabled: false });
           setDevicePush(false);
           notify(tr("Notifications turned off."));
         }
@@ -237,10 +236,7 @@ export default function Settings({
           </label>
           <label>
             {tr("Your stats timezone")}
-            <select
-              value={zone}
-              onChange={(e) => setZone(e.target.value)}
-            >
+            <select value={zone} onChange={(e) => setZone(e.target.value)}>
               {zones.map((z) => (
                 <option key={z}>{z}</option>
               ))}
@@ -283,9 +279,9 @@ export default function Settings({
               <strong>{tr("Friend notifications")}</strong>
               <Toggle
                 label={tr("Enable friend notifications")}
-                checked={data.profile.push_enabled}
+                checked={data.profile.push_enabled && devicePush === true}
                 onChange={togglePush}
-                disabled={busy}
+                disabled={busy || (!data.demo && devicePush === null)}
               />
             </div>
             <div className="setting-toggle">
