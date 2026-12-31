@@ -271,6 +271,11 @@ export const spanish: Record<string, string> = {
   "Notifications are still being configured. Please try again later.":
     "Los avisos aún se están configurando. Inténtalo más tarde.",
   "Notifications turned off.": "Avisos desactivados.",
+  "Notifications turned off on this device. Other devices remain enabled.":
+    "Avisos desactivados en este dispositivo. Los demás dispositivos siguen activos.",
+  "Off on this device. Other devices remain enabled.":
+    "Desactivado en este dispositivo. Los demás dispositivos siguen activos.",
+  "Active on this device.": "Activo en este dispositivo.",
   "Notify me": "Avisarme",
   "Offline storage is unavailable on this device.":
     "El almacenamiento sin conexión no está disponible en este dispositivo.",

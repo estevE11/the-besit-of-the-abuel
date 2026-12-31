@@ -92,8 +92,8 @@ The Bristol descriptions describe physical appearance; the app does not infer a 
 
 Production: https://daily-dump-lac.vercel.app
 
-Supabase project: `gwvshbpkhtykqsguaulc` in the standalone Free organization `daily-dump`. The existing `bm-la-roca-espais-dev` project was paused with permission to free an active-project slot; its data was preserved. The club production project was not changed. Resuming the development project requires a free slot or another plan.
+Supabase project: use a dedicated Free organization/project and configure `<your-project-ref>` in `.env.local` and your Vercel project environment variables. Keep it separate from any unrelated production or development databases.
 
 Live authentication uses passwords with a 10-character minimum. Email confirmation is disabled so the small group can register without an SMTP provider; email ownership is not verified. Recovery UI stays hidden until custom SMTP is configured.
 
-For repeatable live verification against this dedicated project, `node --env-file=.env.local scripts/check-live.mjs` verifies RLS and storage using disposable accounts. Set `LIVE_URL` to also test the production entry API. `node --env-file=.env.local scripts/check-phone.mjs` checks a phone signup, mixed logging and editing, Chicago friend invites, and offline sync. Both scripts remove their temporary accounts afterward.
+For repeatable live verification against your dedicated project, `node --env-file=.env.local scripts/check-live.mjs` verifies RLS and storage using disposable accounts. Set `LIVE_URL` to also test the production entry API. `node --env-file=.env.local scripts/check-phone.mjs` checks a phone signup, mixed logging and editing, Chicago friend invites, and offline sync. Both scripts remove their temporary accounts afterward.
