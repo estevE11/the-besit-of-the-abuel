@@ -10,6 +10,7 @@ import {
   Trash2,
   Hand,
   ChevronRight,
+  ChevronLeft,
   MapPin,
   ImageIcon,
   Flame,
@@ -18,6 +19,7 @@ import { Avatar, Stool } from "./Art";
 import {
   displayDate,
   relativeTime,
+  localDate,
   TYPES,
   type Entry,
   type Profile,
@@ -27,6 +29,7 @@ import type { AppData } from "../lib/useData";
 import Modal from "./Modal";
 import { supabase } from "../lib/supabase";
 import { StatStrip, WeeklyCard } from "./Stats";
+import { recapPeriod } from "../lib/recaps";
 export function ActivityItem({
   entry,
   person,
@@ -131,11 +134,22 @@ export function Feed({
   const [limit, setLimit] = useState(15);
   const [filter, setFilter] = useState("all");
   const [deleteEntry, setDeleteEntry] = useState<Entry | null>(null);
+  const [weekOffset, setWeekOffset] = useState(0);
+  const week = recapPeriod("week", data.profile.timezone, weekOffset);
+  const selectedEntries = data.entries.filter((entry) => {
+    const date = localDate(entry.occurred_at, data.profile.timezone);
+    return date >= week.start && date <= week.end;
+  });
+  function moveWeek(direction: number) {
+    setWeekOffset((offset) => Math.min(0, offset + direction));
+    setLimit(15);
+  }
+
   const people = [data.profile, ...data.friends];
   const personal = data.entries.filter(
     (entry) => entry.user_id === data.profile.id,
   );
-  const visible = data.entries.filter(
+  const visible = selectedEntries.filter(
     (e) =>
       people.some((p) => p.id === e.user_id) &&
       (person === "all" || e.user_id === person) &&
@@ -146,6 +160,30 @@ export function Feed({
   return (
     <div className="feed-view">
       <h1 className="sr-only">{tr("Feed")}</h1>
+      <div
+        className="feed-week-navigation"
+        role="group"
+        aria-label={tr("Feed week")}
+      >
+        <button
+          type="button"
+          aria-label={tr("Previous week")}
+          onClick={() => moveWeek(-1)}
+        >
+          <ChevronLeft size={20} />
+        </button>
+        <span className="feed-week-label" aria-live="polite" title={week.label}>
+          {week.isCurrent ? tr("This week") : week.label}
+        </span>
+        <button
+          type="button"
+          aria-label={tr("Next week")}
+          disabled={week.isCurrent}
+          onClick={() => moveWeek(1)}
+        >
+          <ChevronRight size={20} />
+        </button>
+      </div>
       <section
         className="feed-personal-summary"
         aria-label={tr("Your personal summary")}
@@ -156,7 +194,11 @@ export function Feed({
         className="feed-weekly-summary"
         aria-label={tr("Your weekly summary")}
       >
-        <WeeklyCard entries={personal} zone={data.profile.timezone} />
+        <WeeklyCard
+          entries={personal}
+          zone={data.profile.timezone}
+          weekStart={week.start}
+        />
       </section>
       <div className="feed-toolbar">
         <div className="segmented">
@@ -327,7 +369,7 @@ export function Feed({
           <div className="empty-state">
             <Ghost size={38} />
             <h3>{tr("Nothing going down. Yet.")}</h3>
-            <p>{tr("New logs from you and your friends will land here.")}</p>
+            <p>{tr("No logs match this week and your filters.")}</p>
           </div>
         )}
       </div>

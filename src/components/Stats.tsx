@@ -102,22 +102,37 @@ export function StatStrip({
 export function WeeklyCard({
   entries,
   zone,
+  weekStart,
 }: {
   entries: Entry[];
   zone: string;
+  weekStart?: string;
 }) {
-  const counts = weekCounts(entries, zone);
+  const counts = weekCounts(entries, zone, weekStart);
+  const today = Temporal.Now.plainDateISO(zone).toString();
   const total = counts.reduce((sum, c) => sum + c.count, 0);
   const max = Math.max(3, ...counts.map((c) => c.count));
   return (
     <section className="aside-card weekly-card">
       <div className="aside-heading">
         <h3>{tr("Your week, in relief")}</h3>
-        <span className="tiny-label">{tr("LAST 7 DAYS")}</span>
+        <span className="tiny-label">
+          {tr(weekStart ? "SELECTED WEEK" : "LAST 7 DAYS")}
+        </span>
       </div>
       <div className="weekly-total">
         {total}
-        <span>{tr(total === 1 ? "dump this week" : "dumps this week")}</span>
+        <span>
+          {tr(
+            weekStart
+              ? total === 1
+                ? "dump logged."
+                : "dumps logged."
+              : total === 1
+                ? "dump this week"
+                : "dumps this week",
+          )}
+        </span>
         <span className="small-stool">
           <Stool type={4} />
         </span>
@@ -129,9 +144,9 @@ export function WeeklyCard({
           .map((c) => tx("{0}: {1} dumps", [c.date, c.count]))
           .join(", ")}
       >
-        {counts.map((day, i) => (
+        {counts.map((day) => (
           <div
-            className={`week-column ${i === 6 ? "today" : ""}`}
+            className={`week-column ${day.date === today ? "today" : ""}`}
             key={day.date}
           >
             <span className="week-count">{day.count}</span>

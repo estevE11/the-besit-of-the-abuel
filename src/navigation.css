@@ -262,3 +262,38 @@
   color: var(--green);
   white-space: nowrap;
 }
+
+.feed-week-navigation {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding: 8px;
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.feed-week-navigation button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #f0f4e7;
+  color: var(--green);
+}
+.feed-week-navigation button:hover:not(:disabled) {
+  background: var(--sage);
+}
+.feed-week-navigation button:disabled {
+  opacity: 0.35;
+}
+.feed-week-label {
+  text-align: center;
+  color: var(--green);
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}

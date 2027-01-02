@@ -3,6 +3,7 @@ import {
   entrySchema,
   normalizeEntry,
   statsFor,
+  weekCounts,
   localDate,
   toInstant,
   yearEntries,
@@ -151,5 +152,27 @@ describe("push endpoint validation", () => {
       "https://fcm.googleapis.com:444/",
     ])
       expect(allowedEndpoint(endpoint)).toBe(false);
+  });
+});
+
+describe("calendar-week charts", () => {
+  it("builds Monday to Sunday in the chosen zone and excludes adjacent weeks", () => {
+    const records = [
+      "2027-01-04T05:59:59Z",
+      "2027-01-04T06:00:00Z",
+      "2027-01-11T05:59:59Z",
+      "2027-01-11T06:00:00Z",
+    ].map((occurred_at) => ({ ...entry, occurred_at }));
+    const days = weekCounts(records, "America/Chicago", "2027-01-04");
+    expect(days.map((day) => day.date)).toEqual([
+      "2027-01-04",
+      "2027-01-05",
+      "2027-01-06",
+      "2027-01-07",
+      "2027-01-08",
+      "2027-01-09",
+      "2027-01-10",
+    ]);
+    expect(days.map((day) => day.count)).toEqual([1, 0, 0, 0, 0, 0, 1]);
   });
 });

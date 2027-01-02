@@ -62,7 +62,7 @@ test("Feed stacks personal totals, personal week, then activity without a banner
       (record) => record.user_id === "demo-you" && !record.fake,
     );
     const start = new Date();
-    start.setDate(start.getDate() - 6);
+    start.setDate(start.getDate() - ((start.getDay() + 6) % 7));
     start.setHours(0, 0, 0, 0);
     return {
       total: own.length,

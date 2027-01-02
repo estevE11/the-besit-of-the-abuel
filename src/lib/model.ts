@@ -212,10 +212,12 @@ export function yearEntries(entries: Entry[], year: number, zone: string) {
       year,
   );
 }
-export function weekCounts(entries: Entry[], zone: string) {
-  const today = Temporal.Now.plainDateISO(zone);
+export function weekCounts(entries: Entry[], zone: string, weekStart?: string) {
+  const start = weekStart
+    ? Temporal.PlainDate.from(weekStart)
+    : Temporal.Now.plainDateISO(zone).subtract({ days: 6 });
   return Array.from({ length: 7 }, (_, i) => {
-    const date = today.subtract({ days: 6 - i });
+    const date = start.add({ days: i });
     return {
       date: date.toString(),
       label: date.toLocaleString(getLocale(), { weekday: "short" }).slice(0, 1),

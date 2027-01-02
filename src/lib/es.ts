@@ -810,4 +810,10 @@ export const spanish: Record<string, string> = {
   "{0} shits in this selection": "{0} cagadas en esta selección",
   "No shits in this selection yet.": "Todavía no hay cagadas en esta selección.",
   "Tap an hour to see its count. Longer bars mean more shits.": "Toca una hora para ver el total. Las barras más largas indican más cagadas.",
+  "Feed week": "Semana de la actividad",
+  "Previous week": "Semana anterior",
+  "Next week": "Semana siguiente",
+  "This week": "Esta semana",
+  "SELECTED WEEK": "SEMANA SELECCIONADA",
+  "No logs match this week and your filters.": "No hay registros para esta semana con estos filtros.",
 };
