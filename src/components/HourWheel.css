@@ -1,18 +1,18 @@
 .content-card.hour-wheel-card {
-  background: #131315;
-  border-color: #29292e;
-  color: #f7f7fa;
+  background: var(--paper);
+  border-color: var(--border);
+  color: var(--ink);
 }
 .content-card.hour-wheel-card .aside-heading h3 {
-  color: #f7f7fa;
+  color: var(--ink);
   font-size: 19px;
 }
 .hour-wheel-card .pill {
-  background: #29292e;
-  color: #dddde5;
+  background: var(--sage);
+  color: var(--green);
 }
 .hour-wheel-zone {
-  color: #aaaab7;
+  color: var(--muted);
   font-size: 12px;
   margin: 8px 0 0;
   overflow-wrap: anywhere;
@@ -35,32 +35,32 @@
   outline: none;
 }
 .hour-wheel-track {
-  fill: #222225;
+  fill: var(--border);
 }
 .hour-wheel-bar {
-  fill: #e931a3;
+  fill: #879f65;
   pointer-events: none;
 }
 .hour-wheel-hour:hover .hour-wheel-track,
 .hour-wheel-hour:focus-visible .hour-wheel-track {
-  fill: #3e3e45;
+  fill: var(--sage);
 }
 .hour-wheel-hour:focus-visible .hour-wheel-track {
-  stroke: #fff;
+  stroke: var(--green);
   stroke-width: 2;
 }
 .hour-wheel-hour[aria-pressed="true"] .hour-wheel-bar {
-  fill: #ff7ecb;
+  fill: var(--green);
 }
 .hour-wheel-dial {
   pointer-events: none;
 }
 .hour-wheel-dial line {
-  stroke: #97979e;
+  stroke: var(--muted);
   stroke-width: 1.4;
 }
 .hour-wheel-dial text {
-  fill: #f7f7fa;
+  fill: var(--ink);
   font:
     700 18px "DM Sans",
     sans-serif;
@@ -68,7 +68,7 @@
   dominant-baseline: central;
 }
 .hour-wheel-dial .hour-wheel-center {
-  fill: #aaaab7;
+  fill: var(--muted);
   font-size: 10px;
   font-weight: 500;
 }
@@ -80,16 +80,16 @@
 }
 .hour-wheel-range {
   font-variant-numeric: tabular-nums;
-  color: #dedee7;
+  color: var(--ink);
 }
 .hour-wheel-summary strong {
-  color: #ff7ecb;
+  color: var(--green);
   font-size: 48px;
   line-height: 1.2;
   margin-top: 8px;
 }
 .hour-wheel-summary p {
-  color: #aaaab7;
+  color: var(--muted);
   margin: 16px 0 0;
   line-height: 1.6;
 }
