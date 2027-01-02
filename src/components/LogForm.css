@@ -810,13 +810,13 @@ button.sketch-media-tile:hover:not(:disabled) {
 }
 .sketch-log .stool > g,
 .sketch-type-picker .stool > g {
-  fill: none;
+  fill: #9a7350;
   stroke: #161616;
   stroke-width: 1.9;
 }
 .sketch-log .stool-line,
 .sketch-type-picker .stool-line {
-  stroke: #777;
+  stroke: #4e3727;
   stroke-width: 1;
   fill: none;
 }
