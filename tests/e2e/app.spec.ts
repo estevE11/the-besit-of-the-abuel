@@ -164,7 +164,7 @@ test("matches the sketch's order and two-column panels on a phone", async ({
     .getByRole("textbox", { name: "Comment", exact: true })
     .boundingBox();
   const location = await form
-    .getByRole("switch", { name: "Add a location", exact: true })
+    .getByRole("button", { name: "Use my location", exact: true })
     .boundingBox();
   expect(date!.y).toBeLessThan(stars!.y);
   expect(stars!.y).toBeLessThan(name!.y);
@@ -201,18 +201,21 @@ test("matches the sketch's order and two-column panels on a phone", async ({
     ),
   ).toBe("Always-visible comment");
 });
-test("supports manual private location and an optional photo", async ({
+test("supports automatic location and an optional photo", async ({
   page,
+  context,
 }) => {
+  await context.grantPermissions(["geolocation"]);
+  await context.setGeolocation({ latitude: 41.38, longitude: 2.17 });
   await openTypes(page);
   await page
     .getByRole("button", { name: /Type 2: Lumpy log/ })
     .filter({ visible: true })
     .click();
   await finishTypes(page);
-  await page
-    .getByRole("textbox", { name: "Location name" })
-    .fill("My secret throne");
+  await expect(
+    page.getByRole("textbox", { name: "Location name" }),
+  ).toHaveCount(0);
   await page
     .getByLabel("Choose an optional picture")
     .setInputFiles("public/icon-192.png");
@@ -224,7 +227,8 @@ test("supports manual private location and an optional photo", async ({
   const saved = await page.evaluate(
     () => JSON.parse(localStorage.getItem("daily-dump-demo-v1")!)[0],
   );
-  expect(saved.location).toBe("My secret throne");
+  expect(saved.latitude).toBe(41.38);
+  expect(saved.longitude).toBe(2.17);
   expect(saved.photo_path).toMatch(/^data:image\/jpeg/);
   await page.goto("/?page=feed");
   await page

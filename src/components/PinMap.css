@@ -105,21 +105,6 @@
   background: #f6f8f0;
   color: #304d3c;
 }
-.sketch-location .sketch-map-button {
-  min-height: 48px;
-  height: auto;
-  width: 100%;
-}
-.sketch-location .sketch-location-caption {
-  position: static;
-  padding: 10px 12px;
-}
-.sketch-location .sketch-location-editor small {
-  grid-column: 1 / -1;
-}
-.sketch-location .pin-map {
-  border-bottom: 1px solid var(--border);
-}
 @media (max-width: 600px) {
   .stats-location-map .pin-map-canvas {
     height: 340px;

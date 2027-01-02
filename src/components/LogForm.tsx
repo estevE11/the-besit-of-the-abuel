@@ -4,7 +4,6 @@ import {
   Camera,
   ImagePlus,
   Star,
-  MapPin,
   X,
   ArrowUpRight,
   LockKeyhole,
@@ -804,62 +803,23 @@ export default function LogForm({
             rows={1}
           />
         </label>
-        <div className={`sketch-location ${locationEnabled ? "is-on" : ""}`}>
-          {locationEnabled && <PinMap places={currentPlace} current />}
-          <button
-            className="sketch-map-button"
-            type="button"
-            role="switch"
-            disabled={busy}
-            aria-label={tr("Add a location")}
-            aria-checked={locationEnabled}
-            onClick={() => setLocationEnabled(!locationEnabled)}
-          >
-            <span className="sketch-location-caption">
-              <MapPin size={14} />
-              <span>
-                {locationEnabled
-                  ? location || tr("Location")
-                  : tr("Add a location")}
-              </span>
-              <span className="sketch-location-status">
-                {locationEnabled ? <Check size={15} /> : "+"}
-              </span>
-            </span>
-          </button>
-          {locationEnabled && (
-            <div className="sketch-location-editor">
-              {!entry && (
-                <small>
-                  {tr(
-                    "GPS is added automatically when you save. Turn location off to skip it.",
-                  )}
-                </small>
-              )}
-              <input
-                aria-label={tr("Location name")}
-                value={location}
-                onChange={(event) => {
-                  setLocation(event.target.value);
-                }}
-                placeholder={tr("Home, office, that one café…")}
-                maxLength={160}
-              />
-              <button type="button" onClick={geolocate} disabled={finding}>
-                {finding ? (
-                  <LoaderCircle size={15} className="spin" />
-                ) : (
-                  <LocateFixed size={15} />
-                )}{" "}
-                {tr("Use my location")}
-              </button>
-              {coords && (
-                <small>
-                  {coords.latitude.toFixed(4)}, {coords.longitude.toFixed(4)}
-                </small>
-              )}
-            </div>
-          )}
+        <div className="sketch-location">
+          <PinMap places={locationEnabled ? currentPlace : []} current />
+          <div className="sketch-location-editor">
+            <button type="button" onClick={geolocate} disabled={finding}>
+              {finding ? (
+                <LoaderCircle size={15} className="spin" />
+              ) : (
+                <LocateFixed size={15} />
+              )}{" "}
+              {tr("Use my location")}
+            </button>
+            {locationEnabled && coords && (
+              <p className="sketch-location-coordinates" aria-live="polite">
+                {coords.latitude.toFixed(4)}, {coords.longitude.toFixed(4)}
+              </p>
+            )}
+          </div>
         </div>
       </fieldset>
       {locationNote && <p className="sketch-location-note">{locationNote}</p>}

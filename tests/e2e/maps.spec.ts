@@ -19,6 +19,28 @@ test("form shows a real current-location map and saves fresh GPS on submit", asy
   const map = page.getByLabel("Current location map", { exact: true });
   await expect(map.locator(".besit-map-pin")).toHaveCount(1);
   await expect(page.locator(".sketch-map-art")).toHaveCount(0);
+  await expect(
+    page.getByRole("textbox", { name: "Location name" }),
+  ).toHaveCount(0);
+  await expect(page.locator(".sketch-location-caption")).toHaveCount(0);
+  await expect(
+    page.getByText(
+      "GPS is added automatically when you save. Turn location off to skip it.",
+      { exact: true },
+    ),
+  ).toHaveCount(0);
+  const coordinates = page.locator(".sketch-location-coordinates");
+  await expect(coordinates).toHaveText("41.3800, 2.1700");
+  const button = page.getByRole("button", {
+    name: "Use my location",
+    exact: true,
+  });
+  expect((await coordinates.boundingBox())!.y).toBeGreaterThan(
+    (await button.boundingBox())!.y,
+  );
+  await context.setGeolocation({ latitude: 41.39, longitude: 2.18 });
+  await button.click();
+  await expect(coordinates).toHaveText("41.3900, 2.1800");
   await chooseType(page);
   await context.setGeolocation({ latitude: 41.4, longitude: 2.19 });
   await page
@@ -32,7 +54,7 @@ test("form shows a real current-location map and saves fresh GPS on submit", asy
   expect(saved.longitude).toBe(2.19);
   expect(saved.location_shared).toBe(true);
 });
-test("denied GPS still saves, and turning location off skips capture", async ({
+test("denied GPS still saves and can be retried from the location button", async ({
   page,
 }) => {
   await page.addInitScript(() =>
@@ -60,13 +82,21 @@ test("denied GPS still saves, and turning location off skips capture", async ({
   expect(saved.location_shared).toBe(false);
   await expect(
     page.getByRole("switch", { name: "Add a location", exact: true }),
-  ).toHaveAttribute("aria-checked", "true");
-  await page
-    .getByRole("switch", { name: "Add a location", exact: true })
-    .click();
+  ).toHaveCount(0);
+  const button = page.getByRole("button", {
+    name: "Use my location",
+    exact: true,
+  });
+  await button.click();
+  await expect(button).toBeEnabled();
+  await expect(
+    page.getByText("Location unavailable. You can still log without GPS.", {
+      exact: true,
+    }),
+  ).toBeVisible();
   await expect(
     page.getByLabel("Current location map", { exact: true }),
-  ).toHaveCount(0);
+  ).toBeVisible();
 });
 test("repeat visits count together, separate homes split, and zooming out merges counts", async ({
   page,
