@@ -111,6 +111,26 @@ describe("timezones and daylight saving", () => {
     );
   });
 });
+describe("hourly activity", () => {
+  it("counts mixed logs once, excludes false alarms, and groups by the viewer's selected timezone", () => {
+    const entries = [entry, { ...entry, fake: true }];
+    const chicago = statsFor(entries, "America/Chicago");
+    const madrid = statsFor(entries, "Europe/Madrid");
+    expect(chicago.hours).toHaveLength(24);
+    expect(chicago.hours[22]).toBe(1);
+    expect(madrid.hours[5]).toBe(1);
+    expect(chicago.hours.reduce((a, b) => a + b, 0)).toBe(chicago.total);
+    expect(statsFor([], "UTC").hours).toEqual(Array(24).fill(0));
+  });
+  it("combines the two occurrences of a repeated DST hour", () => {
+    const repeated = ["2026-11-01T06:30:00Z", "2026-11-01T07:30:00Z"].map(
+      (occurred_at) => ({ ...entry, occurred_at }),
+    );
+    const stats = statsFor(repeated, "America/Chicago");
+    expect(stats.hours[1]).toBe(2);
+    expect(stats.hours.reduce((a, b) => a + b, 0)).toBe(2);
+  });
+});
 describe("push endpoint validation", () => {
   it("accepts browser push services only", () => {
     expect(allowedEndpoint("https://fcm.googleapis.com/fcm/send/123")).toBe(

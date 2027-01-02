@@ -199,6 +199,7 @@ export function statsFor(entries: Entry[], zone: string) {
     blood: real.filter((e) => e.blood).length,
     smell: real.filter((e) => e.terrible_smell).length,
     counts,
+    hours,
     streak,
     topType: real.length ? counts.indexOf(Math.max(...counts)) + 1 : null,
     topHour: real.length ? hours.indexOf(Math.max(...hours)) : null,

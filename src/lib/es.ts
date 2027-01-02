@@ -802,4 +802,12 @@ export const spanish: Record<string, string> = {
   "Shared entries, photos and new map pins are visible to accepted friends. Private entries and older locations stay private. Your selected timezone determines daily stats. Drafts queued offline stay on this device until synced or signed out.": "Los registros compartidos, las fotos y los nuevos puntos del mapa son visibles para los amigos aceptados. Los registros privados y las ubicaciones antiguas siguen siendo privados. La zona horaria elegida determina las estadísticas diarias. Los borradores sin conexión permanecen en este dispositivo hasta sincronizarlos o cerrar sesión.",
   "Circle entries share photos and new map pins with friends. Private entries are only visible to you.": "Los registros del círculo comparten fotos y nuevos puntos del mapa con tus amigos. Los registros privados solo los ves tú.",
   "Download your profile and all your entries as JSON. Photos remain in storage.": "Descarga tu perfil y todos tus registros en JSON. Las fotos permanecen en el almacenamiento.",
+  "Shits by hour": "Cagadas por hora",
+  "24-hour activity wheel": "Rueda de actividad de 24 horas",
+  "{0}: {1} shits": "{0}: {1} cagadas",
+  "shit in this hour": "cagada en esta hora",
+  "shits in this hour": "cagadas en esta hora",
+  "{0} shits in this selection": "{0} cagadas en esta selección",
+  "No shits in this selection yet.": "Todavía no hay cagadas en esta selección.",
+  "Tap an hour to see its count. Longer bars mean more shits.": "Toca una hora para ver el total. Las barras más largas indican más cagadas.",
 };

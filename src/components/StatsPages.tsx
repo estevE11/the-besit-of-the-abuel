@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { Stool, Avatar } from "./Art";
 import { StatStrip, WeeklyCard } from "./Stats";
+import HourWheel from "./HourWheel";
 import {
   statsFor,
   yearEntries,
@@ -127,7 +128,9 @@ export function StatsView({
           <span>
             <strong>{tr("Weekly & monthly recaps")}</strong>
             <span className="shortcut-sub">
-              {tr("Compare periods, see streaks, and check the circle leaderboard.")}
+              {tr(
+                "Compare periods, see streaks, and check the circle leaderboard.",
+              )}
             </span>
           </span>
         </span>
@@ -163,6 +166,11 @@ export function StatsView({
           </div>
         )}
       </section>
+      <HourWheel
+        key={`${p.id}-${p.timezone}-${period}`}
+        counts={stats.hours}
+        zone={p.timezone}
+      />
       <div className="stats-grid">
         <section className="content-card type-breakdown">
           <div className="aside-heading">
