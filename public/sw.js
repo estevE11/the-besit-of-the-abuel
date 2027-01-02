@@ -16,6 +16,7 @@ self.addEventListener("install", (event) => {
           "/icon.svg",
           "/icon-192.png",
           "/icon-512.png",
+          "/icon-notification-badge.png",
           "/manifest.webmanifest",
           "/manifest-es.webmanifest",
           "/fonts/patrick-hand-latin.woff2",
@@ -126,7 +127,7 @@ self.addEventListener("push", (event) => {
             ? "Hay novedades en tu círculo."
             : "There’s something new in your circle."),
         icon: "/icon-192.png",
-        badge: "/icon-192.png",
+        badge: "/icon-notification-badge.png",
         tag: data.tag || "circle-update",
         data: {
           url: notificationUrl(data, data.tag),

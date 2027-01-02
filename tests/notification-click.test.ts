@@ -45,6 +45,8 @@ describe("notification deep links", () => {
       },
     });
     const options = w.self.registration.showNotification.mock.calls[0][1];
+    expect(options.badge).toBe("/icon-notification-badge.png");
+    expect(options.icon).toBe("/icon-192.png");
     expect(options.data.url).toBe(target);
     const close = vi.fn();
     await w.fire("notificationclick", {
