@@ -118,7 +118,7 @@
   grid-column: 1 / -1;
 }
 .sketch-location .pin-map {
-  border-bottom: 3px solid #151515;
+  border-bottom: 1px solid var(--border);
 }
 @media (max-width: 600px) {
   .stats-location-map .pin-map-canvas {

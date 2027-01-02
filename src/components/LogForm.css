@@ -1,12 +1,4 @@
-@font-face {
-  font-family: "Besit Hand";
-  src: url("/fonts/patrick-hand-latin.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-/* The logging page follows the supplied paper sketch, including its field order. */
+/* Match the app's cards and controls; keep the original stool line art. */
 .reference-layout {
   grid-template-columns: minmax(0, 560px) minmax(240px, 292px);
   max-width: 880px;
@@ -15,41 +7,36 @@
 }
 .sketch-log,
 .sketch-type-picker {
-  --sketch-ink: #1b1d19;
-  --sketch-paper: #fffdf8;
-  color: var(--sketch-ink);
-  font-family: "Besit Hand", cursive;
-  font-weight: 400;
-  background-color: var(--sketch-paper);
-  background-image: radial-gradient(circle, #d9d6ca 1.15px, transparent 1.35px);
-  background-size: 24px 24px;
-  background-position: 8px 8px;
+  color: var(--ink);
+  font:
+    400 14px/1.5 "DM Sans",
+    sans-serif;
+  background: var(--paper);
 }
 .sketch-log {
-  border: 3px solid var(--sketch-ink);
-  border-radius: 4px 5px 3px 4px;
-  padding: 21px 26px 16px;
   width: 100%;
   min-width: 0;
-  box-shadow: 0 10px 28px rgba(34, 42, 31, 0.08), 3px 3px 0 rgba(27, 29, 25, 0.08);
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow-sm);
 }
 .sketch-log fieldset {
   border: 0;
   min-width: 0;
   padding: 0;
   margin: 0;
-  transition: opacity 0.12s;
 }
 .sketch-log fieldset:disabled {
-  opacity: 0.3;
+  opacity: 0.45;
 }
 .sketch-log button {
   color: inherit;
 }
 .sketch-log button:focus-visible,
 .sketch-type-picker button:focus-visible {
-  outline: 2px dashed #555;
-  outline-offset: 5px;
+  outline: 2px solid #6c8651;
+  outline-offset: 3px;
 }
 .sketch-log button:disabled {
   cursor: not-allowed;
@@ -61,101 +48,95 @@
   justify-content: center;
   gap: 7px;
   width: 100%;
-  padding: 0;
-  margin: 0 0 10px;
-  font-family: "Besit Hand", cursive;
-  font-size: clamp(24px, 5vw, 33px);
-  line-height: 1.15;
+  min-height: 44px;
+  padding: 4px 0;
+  margin-bottom: 12px;
+  font:
+    650 17px/1.4 "Manrope",
+    sans-serif;
 }
 .sketch-date > span {
   white-space: nowrap;
 }
 .sketch-date > svg {
-  opacity: 0.5;
+  color: var(--muted);
 }
 .sketch-date small {
   flex: 0 0 100%;
+  color: var(--muted);
   font:
-    9px/1.5 "DM Sans",
+    400 11px/1.5 "DM Sans",
     sans-serif;
-  color: #777;
   text-align: center;
 }
-.sketch-date-editor {
+.sketch-log .sketch-date-editor {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px !important;
-  border: 2px solid #222 !important;
-  background: #fff;
-  padding: 13px !important;
-  margin: 15px 0 !important;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px;
+  padding: 16px;
+  margin: 12px 0 18px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #f6f8f0;
 }
 .sketch-date-editor label {
-  font:
-    11px/1.5 "DM Sans",
-    sans-serif;
+  font-size: 12px;
 }
 .sketch-date-editor .sketch-dst {
   grid-column: 1/-1;
 }
 .sketch-date-editor input,
 .sketch-date-editor select {
-  font:
-    13px "DM Sans",
-    sans-serif;
-  border: 1.5px solid #333;
-  border-radius: 0;
-  background: #fff;
   width: 100%;
-  padding: 8px;
+  padding: 10px;
+  font-size: 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fff;
 }
 .sketch-date-editor button {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 6px;
   justify-self: start;
-  font:
-    11px "DM Sans",
-    sans-serif;
-  padding: 3px 0;
+  gap: 6px;
+  min-height: 44px;
+  color: var(--green);
+  font-size: 12px;
 }
 .sketch-stars {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 13px;
-  max-width: 420px;
-  margin: 16px auto 23px;
+  gap: 10px;
+  max-width: 320px;
+  margin: 12px auto 22px;
 }
 .sketch-stars button {
   display: grid;
   place-items: center;
   width: 100%;
   min-width: 0;
-  height: clamp(42px, 11vw, 68px);
-  padding: 0;
-  background: transparent;
-  transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1);
+  min-height: 44px;
+  padding: 3px;
+  border-radius: 8px;
 }
 .sketch-stars button:hover:not(:disabled) {
-  transform: scale(1.08) rotate(-3deg);
-}
-.sketch-stars button:active:not(:disabled) {
-  transform: scale(0.95);
+  background: #f2f5e9;
 }
 .sketch-stars svg {
-  width: 100%;
-  height: 100%;
-  stroke: #1b1d19;
+  width: 36px;
+  max-width: 100%;
+  height: 36px;
+  stroke: #b7c1aa;
   stroke-width: 1.6;
-  stroke-linejoin: miter;
-  stroke-linecap: square;
-  fill: #fffdf8;
-  transition: fill 0.16s ease, stroke 0.16s ease, filter 0.16s ease;
+  stroke-linejoin: round;
+  fill: transparent;
+  transition:
+    fill 0.15s,
+    stroke 0.15s;
 }
 .sketch-stars svg.sketch-star-filled {
-  fill: #f0c94f;
-  stroke: #1b1d19;
-  filter: drop-shadow(0 2px 4px rgba(212, 165, 36, 0.3));
+  fill: var(--yellow);
+  stroke: #ba9b48;
 }
 .sketch-name,
 .sketch-comment {
@@ -167,85 +148,75 @@
   display: block;
   width: 100%;
   margin: 0;
-  border: 3.5px solid #1b1d19;
-  border-radius: 3px;
-  background: #fffefb;
-  color: #1b1d19;
+  padding: 13px 14px;
+  min-height: 48px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink);
   font:
-    400 34px/1.15 "Besit Hand",
-    cursive;
-  padding: 7px 14px;
-  min-height: 57px;
-  box-shadow: 2px 2px 0 rgba(27, 29, 25, 0.08);
-  transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+    400 16px/1.5 "DM Sans",
+    sans-serif;
 }
 .sketch-name input:focus,
 .sketch-comment textarea:focus {
-  outline: none;
-  background: #fff;
-  box-shadow: 3px 3px 0 rgba(54, 82, 62, 0.22);
+  outline: 2px solid #bccda4;
+  outline-offset: 1px;
 }
 .sketch-name input::placeholder,
 .sketch-comment textarea::placeholder {
+  color: var(--muted);
   opacity: 1;
-  color: #333;
 }
 .sketch-media-row {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 22px;
-  margin-top: 21px;
+  gap: 16px;
+  margin-top: 16px;
   align-items: start;
 }
 .sketch-media-tile {
   position: relative;
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 1;
   width: 100%;
   height: auto;
   min-width: 0;
-  border: 4px solid #1b1d19;
-  border-radius: 3px 4px 3px 4px;
-  padding: 10px;
-  background: #fffefb;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #f7f9f2;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  box-shadow: 2px 2px 0 rgba(27, 29, 25, 0.09);
-  transition: transform 0.14s ease, background-color 0.15s ease, box-shadow 0.15s ease;
 }
 button.sketch-media-tile:hover:not(:disabled) {
-  background-color: #fff9e8;
-  transform: translateY(-1px);
-  box-shadow: 3px 4px 0 rgba(27, 29, 25, 0.12);
-}
-button.sketch-media-tile:active:not(:disabled) {
-  transform: translateY(1px);
-  box-shadow: 1px 1px 0 rgba(27, 29, 25, 0.12);
+  background: #edf3e3;
+  border-color: #b8cba7;
 }
 .sketch-tile-label {
   font:
-    400 clamp(35px, 8vw, 52px)/1.1 "Besit Hand",
-    cursive;
+    700 22px/1.2 "Manrope",
+    sans-serif;
+  color: var(--green);
 }
 .sketch-tile-help {
-  font:
-    10px/1.5 "DM Sans",
-    sans-serif;
-  color: #888;
   position: absolute;
-  bottom: 10px;
-  left: 7px;
-  right: 7px;
+  bottom: 12px;
+  left: 8px;
+  right: 8px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.4;
   text-align: center;
 }
 .sketch-type-tile.has-types {
   justify-content: space-between;
-  gap: 3px;
+  gap: 4px;
 }
 .sketch-type-tile.has-types .sketch-tile-label {
-  font-size: 26px;
+  font-size: 16px;
 }
 .sketch-type-art {
   display: flex;
@@ -266,17 +237,22 @@ button.sketch-media-tile:active:not(:disabled) {
   height: clamp(16px, 5vw, 25px);
 }
 .sketch-tile-value {
-  font:
-    400 24px/1 "Besit Hand",
-    cursive;
+  color: var(--green);
+  font-size: 13px;
+  font-weight: 650;
 }
-.sketch-photo-slot {
+.sketch-media-tile.sketch-photo-slot {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  justify-content: normal;
   padding: 0;
 }
 .sketch-photo-slot.has-photo {
   display: flex;
+  align-items: center;
+  justify-content: center;
 }
 .sketch-photo-tile img {
   position: absolute;
@@ -285,162 +261,219 @@ button.sketch-media-tile:active:not(:disabled) {
   height: 100%;
   object-fit: cover;
 }
-.sketch-remove-photo {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  z-index: 1;
-  display: grid;
-  place-items: center;
-  height: 28px;
-  width: 28px;
-  background: #fff;
-  border: 2px solid #111;
-  padding: 0;
-}
-.sketch-flag-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 19px 22px;
-  margin: 21px 0;
-}
-.sketch-flag {
-  position: relative;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  min-width: 0;
-  min-height: 80px;
-  padding: 12px 22px 12px 12px;
-  border: 4px solid #1b1d19;
-  border-radius: 3px 4px 3px 4px;
-  background: #fffefb;
-  box-shadow: 2px 2px 0 rgba(27, 29, 25, 0.09);
-  transition:
-    transform 0.14s ease,
-    background-color 0.16s ease,
-    border-color 0.16s ease,
-    color 0.16s ease,
-    box-shadow 0.16s ease;
-}
-.sketch-flag:hover:not(:disabled):not(.is-on) {
-  background: #f9f7ee;
-  transform: translateY(-1px);
-  box-shadow: 3px 4px 0 rgba(27, 29, 25, 0.12);
-}
-.sketch-flag:active:not(:disabled) {
-  transform: translateY(1px);
-  box-shadow: 1px 1px 0 rgba(27, 29, 25, 0.12);
-}
-.sketch-flag-tryhard {
-  grid-column: 1 / -1;
-  min-height: 60px;
-}
-.sketch-flag > span:first-child {
-  font:
-    400 clamp(27px, 7vw, 39px)/1.03 "Besit Hand",
-    cursive;
-  text-align: center;
-  overflow-wrap: normal;
-}
-.sketch-flag-indicator {
-  display: grid;
-  place-items: center;
-  width: 17px;
-  height: 17px;
-  position: absolute;
-  top: 7px;
-  right: 7px;
-  border: 1.5px solid #999;
-  border-radius: 2px;
-  transition: border-color 0.16s ease, background-color 0.16s ease;
-}
-.sketch-flag.is-on {
-  background: #1b1d19;
-  color: #fff;
-}
-.sketch-flag.is-on .sketch-flag-indicator {
-  border-color: rgba(255, 255, 255, 0.85);
-}
-.sketch-flag-blood.is-on {
-  background: #8f2d28;
-  border-color: #5e1a17;
-  color: #fff8f6;
-}
-.sketch-flag-perfect.is-on {
-  background: #335c3f;
-  border-color: #1f3c28;
-  color: #f4fae9;
-}
-.sketch-flag-fake.is-on {
-  background: #474d46;
-  border-color: #292d28;
-  color: #f4f5f0;
-}
-.sketch-flag-smell.is-on {
-  background: #756228;
-  border-color: #4a3d16;
-  color: #fffbe8;
-}
-.sketch-flag-tryhard.is-on {
-  background: #b5471c;
-  border-color: #7a2d10;
-  color: #fff6f0;
-}
-.sketch-flag:disabled {
-  opacity: 0.3;
-}
-.sketch-fake-note {
-  font:
-    11px/1.7 "DM Sans",
-    sans-serif;
-  color: #666;
-  margin: -6px 0 16px;
-}
-.sketch-comment textarea {
-  min-height: 56px;
-  max-height: 180px;
-  resize: vertical;
-  field-sizing: content;
-}
-.sketch-location {
-  border: 4px solid #111;
-  margin-top: 22px;
-  background: #fff;
-}
-.sketch-map-button {
+.sketch-photo-action {
   position: relative;
   width: 100%;
-  height: clamp(94px, 26vw, 132px);
-  padding: 0;
-  overflow: hidden;
-  display: block;
-  background: #fff;
-  text-align: left;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  padding: 5px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  text-align: center;
+  cursor: pointer;
+  color: var(--green);
+  font:
+    550 13px/1.25 "DM Sans",
+    sans-serif;
 }
-.sketch-map-art {
+.sketch-photo-action svg {
+  flex-shrink: 0;
+  color: var(--green);
+  width: 20px;
+  height: 20px;
+}
+.sketch-gallery-button {
+  border-top: 1px solid var(--border);
+}
+.sketch-main-fields:not(:disabled) .sketch-photo-action:hover {
+  background: #edf3e3;
+}
+.sketch-log .sketch-photo-action:focus-visible,
+.sketch-gallery-button:focus-within {
+  outline: 2px solid #6c8651;
+  outline-offset: -4px;
+}
+/* Direct taps on this native input preserve the phone's gallery behavior. */
+.sketch-native-photo-input {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  color: #222;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 1;
+  padding: 0;
+  margin: 0;
+  border: 0;
 }
-.sketch-location:not(.is-on) .sketch-map-art {
-  opacity: 1;
+.sketch-remove-photo {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  height: 32px;
+  width: 32px;
+  padding: 0;
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  box-shadow: var(--shadow-sm);
+}
+.sketch-photo-progress {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: #fffef9f2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px;
+  text-align: center;
+  font-size: 13px;
+  pointer-events: none;
+}
+.sketch-photo-error {
+  grid-column: 1/-1;
+}
+.sketch-photo-error,
+.sketch-error {
+  border: 1px solid #e8c9c1;
+  border-radius: 10px;
+  background: #fff3ef;
+  color: #8c3026;
+  padding: 12px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.sketch-error {
+  margin-top: 16px;
+}
+.sketch-flag-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px 16px;
+  margin: 16px 0;
+}
+.sketch-flag {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+  min-height: 64px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #fff;
+  text-align: left;
+}
+.sketch-flag:hover:not(:disabled) {
+  border-color: #b8cba7;
+}
+.sketch-flag-tryhard {
+  grid-column: 1/-1;
+  min-height: 52px;
+}
+.sketch-flag > span:first-child {
+  font-size: 14px;
+  font-weight: 550;
+  line-height: 1.35;
+}
+.sketch-flag-indicator {
+  position: relative;
+  flex: 0 0 auto;
+  width: 30px;
+  height: 18px;
+  border: 1px solid #d5ddcd;
+  border-radius: 20px;
+  background: #e9ede2;
+}
+.sketch-flag-indicator::before {
+  content: "";
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  top: 2px;
+  left: 2px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px #24352c26;
+  transition: transform 0.15s;
+}
+.sketch-flag-indicator svg {
+  display: none;
+}
+.sketch-flag.is-on {
+  background: #eef4e5;
+  border-color: #b8cba7;
+  color: var(--green);
+}
+.sketch-flag.is-on .sketch-flag-indicator {
+  background: var(--green);
+  border-color: var(--green);
+}
+.sketch-flag.is-on .sketch-flag-indicator::before {
+  transform: translateX(12px);
+}
+.sketch-flag-blood.is-on {
+  background: #fbefeb;
+  border-color: #e4c6bc;
+  color: #9c4a3c;
+}
+.sketch-flag-blood.is-on .sketch-flag-indicator {
+  background: #9c4a3c;
+  border-color: #9c4a3c;
+}
+.sketch-flag:disabled {
+  opacity: 0.4;
+}
+.sketch-fake-note {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+.sketch-comment textarea {
+  min-height: 76px;
+  max-height: 220px;
+  resize: vertical;
+  field-sizing: content;
+}
+.sketch-location {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-top: 16px;
+  background: #fff;
+  overflow: hidden;
+}
+.sketch-location .pin-map {
+  border-bottom: 1px solid var(--border);
+}
+.sketch-map-button {
+  width: 100%;
+  min-height: 48px;
+  padding: 0;
+  text-align: left;
+  background: #f7f9f2;
 }
 .sketch-location-caption {
   display: flex;
   align-items: center;
-  gap: 6px;
-  position: absolute;
-  bottom: 6px;
-  left: 7px;
-  right: 7px;
-  padding: 3px 6px;
-  background: #ffffffed;
-  font:
-    400 20px/1.2 "Besit Hand",
-    cursive;
+  gap: 8px;
+  padding: 12px;
+  font-size: 14px;
+  font-weight: 550;
 }
 .sketch-location-caption > span:nth-child(2) {
   white-space: nowrap;
@@ -451,127 +484,352 @@ button.sketch-media-tile:active:not(:disabled) {
 .sketch-location-status {
   display: grid;
   place-items: center;
-  font:
-    20px/1 "Besit Hand",
-    cursive;
-  min-width: 19px;
+  min-width: 20px;
+  color: var(--green);
 }
 .sketch-location-editor {
-  padding: 10px;
-  border-top: 2px solid #111;
+  padding: 12px;
+  border-top: 1px solid var(--border);
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 10px;
   flex-wrap: wrap;
-  background: #fff;
 }
 .sketch-location-editor input {
-  border: 1.5px solid #333;
-  border-radius: 0;
-  margin: 0;
-  font:
-    14px "DM Sans",
-    sans-serif;
-  padding: 9px;
   width: 100%;
+  margin: 0;
+  font-size: 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 11px;
+  background: #fff;
 }
 .sketch-location-editor button {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
-  border: 1.5px solid #222;
-  padding: 9px;
-  font:
-    11px "DM Sans",
-    sans-serif;
-  min-height: 37px;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 12px;
+  color: var(--green);
+  background: #f7f9f2;
 }
 .sketch-location-editor small {
-  font:
-    10px "DM Sans",
-    sans-serif;
-  color: #777;
-}
-.sketch-error {
-  border: 2px solid #bd4d3d;
-  color: #9c3d30;
-  background: #fff7f3;
-  font:
-    12px/1.7 "DM Sans",
-    sans-serif;
-  padding: 10px;
-  margin-top: 15px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
 }
 .sketch-submit-row {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-top: 21px;
+  margin-top: 20px;
 }
 .sketch-audience {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 6px;
   min-width: 0;
-  flex: 1;
-  color: #666;
+  flex: 1 1 160px;
+  color: var(--muted);
 }
 .sketch-audience select {
-  font:
-    11px "DM Sans",
-    sans-serif;
-  border: 0;
-  border-radius: 0;
-  margin: 0;
   width: 100%;
-  max-width: 175px;
-  min-width: 0;
+  margin: 0;
+  min-height: 44px;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
   background: #fff;
-  padding: 9px 0;
-  text-overflow: ellipsis;
-  color: #555;
+  font-size: 12px;
+  color: var(--ink);
 }
-.sketch-save {
+.sketch-log .sketch-save,
+.sketch-picker-footer > button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
-  min-height: 49px;
-  padding: 8px 16px;
-  border: 3px solid #1b1d19;
-  border-radius: 3px;
-  background: #233829;
-  color: #fffdf8 !important;
+  gap: 8px;
+  min-height: 46px;
+  padding: 12px 18px;
+  border: 1px solid var(--green);
+  border-radius: 9px;
+  background: var(--green);
+  color: #fff;
   font:
-    400 25px/1.1 "Besit Hand",
-    cursive;
-  white-space: nowrap;
-  box-shadow: 2px 2px 0 rgba(27, 29, 25, 0.16);
-  transition: transform 0.14s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+    650 14px/1.3 "DM Sans",
+    sans-serif;
+  box-shadow: var(--shadow-sm);
 }
-.sketch-save:hover:not(:disabled) {
-  background: #2e4a36;
-  transform: translateY(-1px);
-  box-shadow: 3px 4px 0 rgba(27, 29, 25, 0.2);
-}
-.sketch-save:active:not(:disabled) {
-  transform: translateY(1px);
-  box-shadow: 1px 1px 0 rgba(27, 29, 25, 0.18);
+.sketch-log .sketch-save:hover:not(:disabled),
+.sketch-picker-footer > button:hover:not(:disabled) {
+  background: #25432f;
 }
 .sketch-privacy {
   display: flex;
   justify-content: center;
-  align-items: center;
-  gap: 5px;
-  font:
-    9px/1.7 "DM Sans",
-    sans-serif;
-  color: #777;
+  align-items: flex-start;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.6;
   text-align: center;
-  margin-top: 13px;
+  margin-top: 14px;
 }
+.sketch-privacy svg {
+  margin-top: 3px;
+}
+.sketch-type-picker {
+  width: 560px;
+  max-width: calc(100vw - 24px);
+  max-height: 92dvh;
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--shadow-md);
+  overscroll-behavior: contain;
+}
+.sketch-type-picker::backdrop {
+  background: #24352c66;
+  backdrop-filter: blur(3px);
+}
+.sketch-picker-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.sketch-picker-heading h2 {
+  font:
+    750 24px/1.2 "Manrope",
+    sans-serif;
+  margin: 0;
+  color: var(--green);
+}
+.sketch-picker-heading p {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 6px;
+}
+.sketch-picker-heading > button {
+  display: grid;
+  place-items: center;
+  height: 40px;
+  width: 40px;
+  padding: 0;
+  color: var(--muted);
+  border-radius: 50%;
+  background: #f1f4e9;
+}
+.sketch-bristol-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px;
+  padding-bottom: 8px;
+}
+.sketch-bristol-option {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  min-height: 145px;
+  padding: 32px 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #fff;
+}
+.sketch-bristol-option:last-child {
+  grid-column: 1/-1;
+  width: calc(50% - 6px);
+  justify-self: center;
+}
+.sketch-bristol-option.is-selected {
+  background: #eef4e5;
+  border-color: #8ea77c;
+  box-shadow: inset 0 0 0 1px #8ea77c;
+}
+.sketch-type-picker .sketch-bristol-option .stool {
+  width: 110px;
+  height: 65px;
+  max-width: 100%;
+}
+.sketch-bristol-name {
+  font:
+    500 13px/1.35 "DM Sans",
+    sans-serif;
+  color: var(--ink);
+  text-align: center;
+}
+.sketch-type-number {
+  position: absolute;
+  top: 9px;
+  left: 10px;
+  font:
+    650 12px/1.5 "DM Sans",
+    sans-serif;
+  color: var(--muted);
+}
+.sketch-type-check {
+  position: absolute;
+  right: 9px;
+  top: 9px;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border: 1px solid #c8d2bb;
+  border-radius: 5px;
+  color: var(--green);
+}
+.sketch-bristol-option.is-selected .sketch-type-check {
+  border-color: var(--green);
+  background: var(--green);
+  color: #fff;
+}
+.sketch-picker-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--paper);
+  position: sticky;
+  bottom: -24px;
+  border-top: 1px solid var(--border);
+  margin-top: 16px;
+  padding: 16px 0 0;
+  box-shadow: 0 -12px 14px var(--paper);
+}
+.sketch-picker-footer > span {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+@media (max-width: 1100px) {
+  .reference-layout {
+    grid-template-columns: minmax(0, 560px);
+    max-width: 560px;
+  }
+  .reference-layout > .right-column {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  .sketch-submit-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .sketch-audience {
+    flex: auto;
+  }
+  .sketch-audience select {
+    font-size: 16px;
+  }
+  .sketch-save {
+    width: 100%;
+  }
+  .sketch-log {
+    padding: 18px 16px;
+  }
+  .sketch-media-row,
+  .sketch-flag-grid {
+    column-gap: 12px;
+  }
+  .sketch-flag {
+    padding: 12px 10px;
+  }
+  .sketch-flag > span:first-child {
+    font-size: 13px;
+  }
+  .sketch-log .sketch-type-art .stool {
+    width: 53px;
+    height: 41px;
+  }
+  .sketch-log .sketch-type-art:has(> :nth-child(3)) .stool {
+    width: 30%;
+    height: 18px;
+  }
+  .sketch-log .sketch-date-editor {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sketch-date-editor .sketch-dst {
+    grid-column: auto;
+  }
+  .sketch-type-picker {
+    position: fixed;
+    inset: auto 0 0;
+    margin: 0;
+    max-width: 100%;
+    width: 100%;
+    max-height: 94dvh;
+    padding: 20px 18px calc(18px + env(safe-area-inset-bottom));
+    border-bottom: 0;
+    border-radius: 18px 18px 0 0;
+  }
+  .sketch-picker-heading h2 {
+    font-size: 22px;
+  }
+  .sketch-bristol-option {
+    min-height: 124px;
+    padding: 30px 8px 12px;
+  }
+  .sketch-type-picker .sketch-bristol-option .stool {
+    width: 89px;
+    height: 49px;
+  }
+  .sketch-picker-footer {
+    bottom: calc(-18px - env(safe-area-inset-bottom));
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+@media (max-width: 370px) {
+  .sketch-log {
+    padding: 16px 12px;
+  }
+  .sketch-date {
+    font-size: 15px;
+  }
+  .sketch-media-row,
+  .sketch-flag-grid {
+    column-gap: 10px;
+  }
+  .sketch-photo-action {
+    font-size: 12px;
+  }
+  .sketch-tile-label {
+    font-size: 20px;
+  }
+  .sketch-tile-help {
+    font-size: 10px;
+    bottom: 9px;
+  }
+  .sketch-flag {
+    padding: 10px 8px;
+    gap: 5px;
+  }
+  .sketch-flag > span:first-child {
+    font-size: 12px;
+  }
+  .sketch-submit-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .sketch-audience {
+    flex: auto;
+  }
+  .sketch-save {
+    width: 100%;
+  }
+}
+
 .sketch-log .stool,
 .sketch-type-picker .stool {
   color: #161616;
@@ -587,533 +845,4 @@ button.sketch-media-tile:active:not(:disabled) {
   stroke: #777;
   stroke-width: 1;
   fill: none;
-}
-
-.sketch-type-picker {
-  width: 560px;
-  max-width: calc(100vw - 24px);
-  max-height: 92dvh;
-  padding: 23px;
-  border: 3px solid #111;
-  border-radius: 2px;
-  box-shadow: 0 20px 70px #00000030;
-  overscroll-behavior: contain;
-}
-.sketch-type-picker::backdrop {
-  background: #19191966;
-  backdrop-filter: blur(3px);
-}
-.sketch-picker-heading {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 23px;
-}
-.sketch-picker-heading h2 {
-  font:
-    400 48px/1.1 "Besit Hand",
-    cursive;
-  margin: 0;
-  color: #111;
-}
-.sketch-picker-heading p {
-  font:
-    12px/1.5 "DM Sans",
-    sans-serif;
-  color: #777;
-  margin-top: 8px;
-}
-.sketch-picker-heading > button {
-  display: grid;
-  place-items: center;
-  height: 40px;
-  width: 40px;
-  color: #111;
-  padding: 0;
-}
-.sketch-bristol-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 42px 25px;
-  padding-bottom: 31px;
-}
-.sketch-bristol-option {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  border: 3px solid #111;
-  border-radius: 1px;
-  background: #fff;
-  min-height: 135px;
-  padding: 12px 10px;
-  gap: 7px;
-  min-width: 0;
-}
-.sketch-bristol-option:last-child {
-  grid-column: 1/-1;
-  width: calc(50% - 12.5px);
-  justify-self: center;
-}
-.sketch-bristol-option.is-selected {
-  background: #fff0a3;
-}
-.sketch-type-picker .sketch-bristol-option .stool {
-  width: 110px;
-  height: 65px;
-  max-width: 100%;
-}
-.sketch-bristol-name {
-  font:
-    400 18px/1.2 "Besit Hand",
-    cursive;
-  color: #333;
-  text-align: center;
-}
-.sketch-type-number {
-  position: absolute;
-  bottom: -34px;
-  font:
-    400 30px/1 "Besit Hand",
-    cursive;
-  left: 0;
-  right: 0;
-  text-align: center;
-}
-.sketch-type-check {
-  position: absolute;
-  right: 6px;
-  top: 6px;
-  display: grid;
-  place-items: center;
-  width: 17px;
-  height: 17px;
-  border: 1.5px solid #aaa;
-  color: #111;
-}
-.sketch-bristol-option.is-selected .sketch-type-check {
-  border-color: #111;
-  background: #111;
-  color: #fff;
-}
-.sketch-picker-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  background: #fff;
-  position: sticky;
-  bottom: -23px;
-  border-top: 2px solid #222;
-  margin-top: 22px;
-  padding: 15px 0 0;
-  box-shadow: 0 -12px 12px #ffffffed;
-}
-.sketch-picker-footer > span {
-  font:
-    11px/1.6 "DM Sans",
-    sans-serif;
-  color: #666;
-}
-.sketch-picker-footer > button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  font:
-    400 24px/1 "Besit Hand",
-    cursive;
-  padding: 11px 16px;
-  min-height: 46px;
-  background: #171717;
-  color: #fff;
-  border: 2px solid #111;
-}
-
-@media (max-width: 1100px) {
-  .reference-layout {
-    grid-template-columns: minmax(0, 560px);
-    max-width: 560px;
-  }
-  .reference-layout > .right-column {
-    display: none;
-  }
-}
-@media (max-width: 760px) {
-  .main-content:has(.reference-layout) {
-    padding: 15px 16px calc(88px + env(safe-area-inset-bottom));
-  }
-  .sketch-log {
-    padding: 16px 17px 12px;
-    border-width: 3px;
-  }
-  .sketch-date {
-    font-size: 26px;
-    gap: 5px;
-    margin-bottom: 7px;
-  }
-  .sketch-date small {
-    font-size: 8px;
-  }
-  .sketch-date > svg {
-    width: 12px;
-  }
-  .sketch-stars {
-    gap: 12px;
-    margin: 13px auto 18px;
-  }
-  .sketch-stars button {
-    min-height: 44px;
-    height: 46px;
-  }
-  .sketch-name input,
-  .sketch-comment textarea {
-    font-size: 29px;
-    padding: 5px 11px;
-    min-height: 48px;
-    border-width: 3px;
-  }
-  .sketch-media-row {
-    gap: 17px;
-    margin-top: 18px;
-  }
-  .sketch-media-tile {
-    border-width: 3.5px;
-    padding: 8px;
-  }
-  .sketch-tile-label {
-    font-size: 39px;
-  }
-  .sketch-tile-help {
-    font-size: 8px;
-    bottom: 7px;
-  }
-  .sketch-type-tile.has-types .sketch-tile-label {
-    font-size: 23px;
-  }
-  .sketch-tile-value {
-    font-size: 21px;
-  }
-  .sketch-log .sketch-type-art .stool {
-    width: 53px;
-    height: 41px;
-  }
-  .sketch-log .sketch-type-art:has(> :nth-child(3)) .stool {
-    width: 30%;
-    height: 18px;
-  }
-  .sketch-remove-photo {
-    width: 27px;
-    height: 27px;
-    top: 7px;
-    right: 7px;
-  }
-  .sketch-flag-grid {
-    gap: 16px 17px;
-    margin: 18px 0;
-  }
-  .sketch-flag {
-    border-width: 3.5px;
-    min-height: 65px;
-    padding: 11px 23px 11px 9px;
-  }
-  .sketch-flag-tryhard {
-    min-height: 54px;
-  }
-  .sketch-flag > span:first-child {
-    font-size: 30px;
-    line-height: 1.05;
-  }
-  .sketch-flag-indicator {
-    height: 14px;
-    width: 14px;
-    top: 6px;
-    right: 6px;
-  }
-  .sketch-flag-indicator svg {
-    width: 13px;
-    height: 13px;
-  }
-  .sketch-location {
-    margin-top: 18px;
-    border-width: 3.5px;
-  }
-  .sketch-map-button {
-    height: 99px;
-  }
-  .sketch-location-caption {
-    font-size: 19px;
-  }
-  .sketch-location-editor input,
-  .sketch-date-editor input,
-  .sketch-date-editor select {
-    font-size: 16px;
-  }
-  .sketch-location-editor button {
-    font-size: 11px;
-    min-height: 41px;
-  }
-  .sketch-submit-row {
-    margin-top: 17px;
-    gap: 9px;
-  }
-  .sketch-audience select {
-    font-size: 9px;
-    max-width: 145px;
-  }
-  .sketch-save {
-    font-size: 23px;
-    padding: 9px 12px;
-    min-height: 46px;
-    gap: 7px;
-  }
-  .sketch-privacy {
-    font-size: 8px;
-    margin-top: 11px;
-  }
-  .sketch-date-editor {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .sketch-dst {
-    grid-column: auto !important;
-  }
-  .sketch-type-picker {
-    position: fixed;
-    inset: auto 0 0 0;
-    margin: 0;
-    max-width: 100%;
-    width: 100%;
-    max-height: 94dvh;
-    border-width: 3px;
-    border-bottom: 0;
-    padding: 19px 21px calc(17px + env(safe-area-inset-bottom));
-  }
-  .sketch-picker-heading {
-    margin-bottom: 21px;
-  }
-  .sketch-picker-heading h2 {
-    font-size: 43px;
-  }
-  .sketch-picker-heading p {
-    font-size: 10px;
-    margin-top: 6px;
-  }
-  .sketch-bristol-grid {
-    gap: 38px 23px;
-    padding-bottom: 27px;
-  }
-  .sketch-bristol-option {
-    min-height: 111px;
-    padding: 12px 7px;
-    gap: 4px;
-  }
-  .sketch-bristol-option:last-child {
-    width: calc(50% - 11.5px);
-  }
-  .sketch-type-picker .sketch-bristol-option .stool {
-    width: 89px;
-    height: 49px;
-  }
-  .sketch-bristol-name {
-    font-size: 16px;
-  }
-  .sketch-type-number {
-    bottom: -31px;
-    font-size: 27px;
-  }
-  .sketch-picker-footer {
-    bottom: calc(-17px - env(safe-area-inset-bottom));
-    padding: 13px 0 calc(4px + env(safe-area-inset-bottom));
-    margin-top: 20px;
-  }
-  .sketch-picker-footer > span {
-    font-size: 10px;
-  }
-  .sketch-picker-footer > button {
-    font-size: 23px;
-    padding: 11px 14px;
-  }
-  html[lang="es"] .sketch-flag > span:first-child {
-    font-size: 29px;
-  }
-  html[lang="es"] .sketch-save {
-    font-size: 22px;
-  }
-  html[lang="es"] .sketch-audience select {
-    font-size: 8px;
-  }
-}
-@media (max-width: 370px) {
-  .main-content:has(.reference-layout) {
-    padding-left: 12px;
-    padding-right: 12px;
-  }
-  .sketch-log {
-    padding: 14px 14px 11px;
-  }
-  .sketch-date {
-    font-size: 24px;
-  }
-  .sketch-stars {
-    gap: 8px;
-    margin: 12px 0 16px;
-  }
-  .sketch-stars button {
-    height: 42px;
-  }
-  .sketch-media-row,
-  .sketch-flag-grid {
-    column-gap: 14px;
-  }
-  .sketch-tile-label {
-    font-size: 35px;
-  }
-  .sketch-flag > span:first-child,
-  html[lang="es"] .sketch-flag > span:first-child {
-    font-size: 27px;
-  }
-  .sketch-flag {
-    min-height: 64px;
-    padding-right: 19px;
-  }
-  .sketch-flag-tryhard {
-    min-height: 52px;
-  }
-  .sketch-audience select {
-    font-size: 8px;
-    max-width: 119px;
-  }
-  .sketch-save {
-    font-size: 20px;
-    padding: 9px;
-  }
-  html[lang="es"] .sketch-save {
-    font-size: 20px;
-  }
-  .sketch-privacy {
-    font-size: 7px;
-  }
-  .sketch-type-picker {
-    padding-left: 17px;
-    padding-right: 17px;
-  }
-  .sketch-bristol-grid {
-    column-gap: 18px;
-  }
-  .sketch-bristol-option:last-child {
-    width: calc(50% - 9px);
-  }
-  .sketch-bristol-name {
-    font-size: 15px;
-  }
-  .sketch-picker-footer > span {
-    font-size: 8px;
-  }
-  .sketch-picker-footer > button {
-    font-size: 21px;
-    padding: 11px 12px;
-  }
-}
-
-.sketch-photo-tile .sketch-tile-help {
-  bottom: 10px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 5px;
-}
-.sketch-media-tile.sketch-photo-slot {
-  padding: 0;
-}
-.sketch-photo-action {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  min-width: 0;
-  min-height: 0;
-  padding: 4px 6px;
-  border: 0;
-  border-radius: 0;
-  background: #fffefb;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 3px;
-  text-align: center;
-  cursor: pointer;
-  font: 400 clamp(18px, 4.5vw, 25px)/1.1 "Besit Hand", cursive;
-  transition: background-color 0.15s ease;
-}
-.sketch-photo-action svg {
-  flex-shrink: 0;
-}
-.sketch-gallery-button {
-  border-top: 3px solid #1b1d19;
-}
-.sketch-main-fields:not(:disabled) .sketch-photo-action:hover {
-  background: #fff7cf;
-}
-.sketch-main-fields:not(:disabled) .sketch-photo-action:active {
-  background: #f0ebd8;
-}
-.sketch-log .sketch-photo-action:focus-visible,
-.sketch-gallery-button:focus-within {
-  outline: 2px dashed #555;
-  outline-offset: -6px;
-}
-
-/* The actual native file input receives the tap. No hidden-input click proxy. */
-.sketch-native-photo-input {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  opacity: 0;
-  cursor: pointer;
-  z-index: 1;
-  padding: 0;
-  margin: 0;
-  border: 0;
-}
-.sketch-photo-tile:focus-within {
-  outline: 3px solid #799244;
-  outline-offset: 3px;
-}
-.sketch-remove-photo {
-  z-index: 2;
-}
-.sketch-log fieldset:disabled .sketch-photo-slot {
-  opacity: 0.5;
-}
-
-.sketch-photo-progress {
-  position: absolute;
-  inset: 3px;
-  z-index: 3;
-  background: #fffffff2;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 8px;
-  text-align: center;
-  font:
-    14px/1.3 "DM Sans",
-    sans-serif;
-  pointer-events: none;
-}
-.sketch-photo-error {
-  grid-column: 1 / -1;
-  margin: 0;
-  padding: 10px 12px;
-  border: 1px solid #b94d42;
-  background: #fff3ef;
-  color: #8c3026;
-  font:
-    14px/1.4 "DM Sans",
-    sans-serif;
 }
