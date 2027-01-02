@@ -435,6 +435,15 @@ button.sketch-media-tile:hover:not(:disabled) {
   background: #9c4a3c;
   border-color: #9c4a3c;
 }
+.sketch-flag-smell.is-on {
+  background: #f4ebe1;
+  border-color: #cdb69d;
+  color: #795338;
+}
+.sketch-flag-smell.is-on .sketch-flag-indicator {
+  background: #795338;
+  border-color: #795338;
+}
 .sketch-flag:disabled {
   opacity: 0.4;
 }
