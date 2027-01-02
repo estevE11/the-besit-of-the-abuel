@@ -50,6 +50,7 @@ import { useData } from "./lib/useData";
 import { supabase, api } from "./lib/supabase";
 import { useLanguage } from "./lib/useLanguage";
 import LanguageSelect from "./components/LanguageSelect";
+import "./components/DripAccents.css";
 import { displayDate, type Page, type Entry } from "./lib/model";
 
 const navigation: {

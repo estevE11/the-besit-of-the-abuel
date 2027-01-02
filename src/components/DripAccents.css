@@ -1,0 +1,106 @@
+/* Sparse, fixed placements feel incidental without moving around on re-render.
+   Paint stays on the rim and outside the card's content padding. */
+:is(
+  .feed-weekly-summary > .weekly-card,
+  .feed-list > .feed-entry:nth-child(2),
+  .log-view > .sketch-log,
+  .locations-card,
+  .hour-wheel-card,
+  .circle-view > .invite-card,
+  .friend-grid > .friend-card:nth-child(2),
+  .profile-settings,
+  .recaps-view .recap-chart-card,
+  .wrapped-hero
+) {
+  position: relative;
+}
+:is(
+  .feed-weekly-summary > .weekly-card,
+  .feed-list > .feed-entry:nth-child(2),
+  .log-view > .sketch-log,
+  .locations-card,
+  .hour-wheel-card,
+  .circle-view > .invite-card,
+  .friend-grid > .friend-card:nth-child(2),
+  .profile-settings,
+  .recaps-view .recap-chart-card,
+  .wrapped-hero
+)::after {
+  content: "";
+  position: absolute;
+  top: -5px;
+  right: -7px;
+  width: 58px;
+  height: 58px;
+  background: url("/assets/drip-corner.svg") no-repeat center / contain;
+  opacity: 0.88;
+  z-index: 1;
+  pointer-events: none;
+  user-select: none;
+}
+/* A different silhouette and scale keep the accents from becoming a pattern. */
+:is(
+  .feed-list > .feed-entry:nth-child(2),
+  .hour-wheel-card,
+  .friend-grid > .friend-card:nth-child(2)
+)::after {
+  background-image: url("/assets/drip-small.svg");
+  width: 42px;
+  height: 42px;
+  right: auto;
+  left: -5px;
+  transform: scaleX(-1);
+  opacity: 0.73;
+}
+.profile-settings::after,
+.recaps-view .recap-chart-card::after {
+  width: 47px;
+  height: 47px;
+}
+.feed-list > .feed-entry:nth-child(2)::after {
+  top: auto;
+  bottom: -27px;
+}
+/* The annual summary has no artwork that needs clipping at its rim. */
+.wrapped-view > .wrapped-hero {
+  overflow: visible;
+}
+@media (max-width: 760px) {
+  :is(
+    .feed-weekly-summary > .weekly-card,
+    .log-view > .sketch-log,
+    .locations-card,
+    .circle-view > .invite-card,
+    .wrapped-hero
+  )::after {
+    width: 45px;
+    height: 45px;
+    right: -5px;
+    top: -4px;
+  }
+  :is(
+    .feed-list > .feed-entry:nth-child(2),
+    .hour-wheel-card,
+    .friend-grid > .friend-card:nth-child(2)
+  )::after {
+    width: 34px;
+    height: 34px;
+    left: -4px;
+  }
+}
+@media print {
+  :is(
+    .weekly-card,
+    .feed-entry,
+    .sketch-log,
+    .locations-card,
+    .hour-wheel-card,
+    .invite-card,
+    .friend-card,
+    .profile-settings,
+    .recap-chart-card,
+    .wrapped-hero
+  )::after {
+    display: none;
+  }
+}
